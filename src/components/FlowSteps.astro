@@ -1,0 +1,42 @@
+---
+/** 家づくりの流れ：PC は 88px の円を1px線でつないだ横並び、スマホ・タブレットは縦並び */
+import { flowSteps } from '../data/site';
+const lastIndex = flowSteps.length - 1;
+---
+<ol class="relative m-0 grid list-none p-0 lg:grid-cols-6">
+  <span aria-hidden="true" class="absolute top-11 right-[calc(100%/12)] left-[calc(100%/12)] hidden h-px bg-ink lg:block"></span>
+  {flowSteps.map((f, i) => {
+    const last = i === lastIndex;
+    return (
+      <li
+        data-reveal
+        style={`--reveal-delay:${i * 0.1}s`}
+        class="relative grid grid-cols-[64px_minmax(0,1fr)] gap-x-6 pb-10 last:pb-0 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-10 lg:flex lg:flex-col lg:items-center lg:gap-7 lg:px-2 lg:pb-0 xl:px-3.5"
+      >
+        {/* 縦並び時の連結線 */}
+        <span
+          aria-hidden="true"
+          class:list={[
+            'absolute left-8 w-px bg-ink sm:left-11 lg:hidden',
+            i === 0 ? 'top-8 sm:top-11' : 'top-0',
+            last ? 'h-8 sm:h-11' : 'bottom-0',
+          ]}
+        ></span>
+        <span
+          class:list={[
+            'relative flex size-16 flex-col items-center justify-center gap-0.5 rounded-full border border-ink sm:size-[88px]',
+            last ? 'bg-ink text-cream' : 'bg-cream text-ink',
+          ]}
+        >
+          <span class="font-en text-[9px] font-semibold tracking-label sm:text-[10px]">STEP</span>
+          <span class="font-en text-[22px] leading-none font-medium sm:text-[28px]">{f.no}</span>
+        </span>
+        <div class="flex flex-col gap-3 pt-3 sm:pt-6 lg:w-full lg:items-center lg:gap-3.5 lg:pt-0">
+          <h3 class="m-0 font-mincho text-[18px] leading-[1.5] font-medium tracking-[0.06em] lg:text-center lg:text-[16px] xl:text-[19px] xl:whitespace-nowrap">{f.step}</h3>
+          <span aria-hidden="true" class="h-px w-6 bg-accent"></span>
+          <p class="m-0 font-serif text-[14px] leading-[1.9] tracking-[0.04em] text-pretty">{f.desc}</p>
+        </div>
+      </li>
+    );
+  })}
+</ol>

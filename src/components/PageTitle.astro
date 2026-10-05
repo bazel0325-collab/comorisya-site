@@ -1,0 +1,33 @@
+---
+/** 下層ページの見出し：英語装飾見出し（86px）＋ラベル＋h1＋リード */
+interface Props {
+  display: string;
+  label: string;
+  title: string;
+  lead?: string[];
+  /** 下の余白（CONTACT のみ広い） */
+  spacious?: boolean;
+}
+const { display, label, title, lead, spacious = false } = Astro.props;
+---
+<div class="flex flex-col">
+  <div aria-hidden="true" class="animate-fade overflow-hidden px-gutter-sp pt-2 font-en text-[44px] leading-[1.05] font-medium tracking-[-0.01em] text-surface sm:text-[64px] lg:whitespace-nowrap lg:pl-14 lg:text-display lg:leading-[1.1]">
+    {display}
+  </div>
+  <div
+    class:list={[
+      'grid animate-up gap-4 px-gutter-sp pt-8 [animation-delay:.3s] sm:px-10 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10 lg:px-gutter lg:pt-12',
+      spacious ? 'pb-14 lg:pb-24' : 'pb-10 lg:pb-16',
+    ]}
+  >
+    <span class="label-en lg:pt-3">{label}</span>
+    <div class="flex flex-col gap-5 lg:gap-6">
+      <h1 class="m-0 font-mincho text-[30px] leading-[1.4] font-medium tracking-body sm:text-[40px] lg:text-h1-sub">{title}</h1>
+      {lead && (
+        <p class="m-0 font-serif text-[15px] leading-[1.9] font-medium tracking-[0.12em] sm:text-lead">
+          {lead.map((line, i) => (<>{i > 0 && <br class="max-sm:hidden" />}{line}</>))}
+        </p>
+      )}
+    </div>
+  </div>
+</div>

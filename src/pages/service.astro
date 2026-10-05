@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import OverlapPhotos from '../components/OverlapPhotos.astro';
+import FlowSteps from '../components/FlowSteps.astro';
+import Faq from '../components/Faq.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { serviceToc, woodUses } from '../data/site';
+---
+<BaseLayout
+  current="service"
+  title="事業内容"
+  description="木守舎の事業内容。静岡の天竜杉・天竜ヒノキで建てる自由設計の注文住宅、家づくりの流れ、アフターメンテナンス、よくある質問をご紹介します。"
+>
+  <section aria-label="ページ見出し" class="wrap">
+    <PageTitle
+      display="Our Way of Building."
+      label="SERVICE"
+      title="事業内容"
+      lead={['静岡の木で建てる、ご家族だけの家。', '木守舎の家づくりをご紹介します。']}
+    />
+    <div class="relative mx-gutter-sp aspect-[4/3] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/8] lg:mx-gutter lg:aspect-[16/6]">
+      <img src="/images/slide-3-exterior.jpg" alt="木々に囲まれた、杉板張りの木の家の外観" class="absolute inset-0 size-full animate-zoom object-cover" />
+    </div>
+    <nav aria-label="ページ内リンク" class="mx-gutter-sp grid border-b border-line sm:mx-10 sm:grid-cols-2 sm:gap-x-8 lg:mx-gutter lg:grid-cols-4 lg:gap-x-0">
+      {serviceToc.map((t) => (
+        <a
+          href={t.href}
+          class="flex min-h-12 items-baseline justify-between gap-3 border-b border-line px-1 py-4 last:border-b-0 sm:py-5 sm:nth-last-2:border-b-0 lg:nth-last-2:border-b-0 font-serif text-[13px] tracking-body no-underline transition-colors duration-300 hover:bg-surface hover:text-ink sm:text-[14px] lg:border-b-0 lg:py-6"
+        >
+          <span class="flex items-baseline gap-3 sm:gap-4"><span class="font-en text-[14px] font-medium text-muted">{t.no}</span>{t.label}</span>
+          <span class="font-en text-[16px] font-medium" aria-hidden="true">↓</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <!-- 01 注文住宅 -->
+  <section id="custom" aria-labelledby="custom-title" class="wrap grid scroll-mt-6 gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-16 lg:py-section lg:pr-24 lg:pl-16 xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-24 xl:pl-indent">
+    <div data-reveal class="flex flex-col gap-6 sm:gap-8">
+      <SectionHeading no="01" label="CUSTOM HOME" sub="注文住宅" title="暮らしから考える、自由設計" id="custom-title" />
+      <div class="prose-body flex flex-col gap-6">
+        <p class="m-0">家は、毎日を過ごす場所です。<br class="br-pc" />だからこそ、間取りや素材は、<br class="br-pc" />ご家族の暮らし方から考えます。</p>
+        <p class="m-0">朝の過ごし方、休日の過ごし方、これからの家族の形。<br class="br-pc" />ゆっくりお話を伺いながら、<br class="br-pc" />一つひとつ形にしていきます。</p>
+      </div>
+    </div>
+    <img data-reveal src="/images/about-meeting-1.jpg" alt="打ち合わせの様子" loading="lazy" class="mx-auto aspect-[3/4] w-full max-w-[460px] bg-surface object-cover lg:mx-0" />
+  </section>
+
+  <!-- 02 天竜杉・天竜ヒノキ -->
+  <section id="wood" aria-labelledby="wood-title" class="scroll-mt-6 bg-surface">
+    <div class="wrap flex flex-col gap-16 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:gap-24 lg:py-section lg:pr-24 lg:pl-16 xl:pl-indent">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
+        <div data-reveal class="flex flex-col gap-6 sm:gap-8">
+          <SectionHeading no="02" label="TENRYU WOOD" sub="天竜杉・天竜ヒノキへのこだわり" title="静岡の森の木を、住まいに。" id="wood-title" />
+          <div class="prose-body flex flex-col gap-6">
+            <p class="m-0">天竜は、静岡県西部に広がる、<br class="br-pc" />古くから林業が営まれてきた地域です。<br class="br-pc" />木守舎は、この地域の天竜杉・天竜ヒノキを中心に、<br class="br-pc" />地元の木を家づくりに取り入れています。</p>
+            <p class="m-0">木は、触れたときのやわらかさや、香り、<br class="br-pc" />色の移ろいを楽しめる素材です。<br class="br-pc" />暮らしの中で、少しずつ表情が変わっていく様子も、<br class="br-pc" />家の味わいになります。</p>
+          </div>
+        </div>
+        <OverlapPhotos
+          tone="cream"
+          class="xl:w-[525px] xl:max-w-none"
+          back={{ src: '/images/works-05-engawa.jpg', alt: '無垢の床板', position: '70% 50%' }}
+          front={{ src: '/images/slide-2-atrium.jpg', alt: '柱や梁に木を使った室内' }}
+        />
+      </div>
+      <dl data-reveal class="m-0 grid border-t border-ink sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]">
+        {woodUses.map((u) => (
+          <>
+            <dt class="pt-6 font-mincho text-[18px] leading-[1.6] font-medium tracking-body sm:border-b sm:border-line sm:py-7 sm:text-[20px]">{u.title}</dt>
+            <dd class="m-0 border-b border-line pt-1 pb-6 font-serif text-[15px] leading-[1.9] tracking-body sm:py-7 sm:text-[16px]">{u.body}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 家づくりの流れ -->
+  <section id="flow" aria-labelledby="flow-title" class="wrap flex scroll-mt-6 flex-col gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:gap-[72px] lg:px-gutter lg:py-section">
+    <div data-reveal class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:gap-16 lg:px-16">
+      <SectionHeading no="03" label="FLOW" title="家づくりの流れ" id="flow-title" />
+      <p class="m-0 font-serif text-[15px] leading-[2] tracking-[0.06em]">相談からお引き渡しまで、ひとつずつ丁寧にご案内します。</p>
+    </div>
+    <FlowSteps />
+  </section>
+
+  <!-- 04 アフターメンテナンス -->
+  <div class="wrap px-gutter-sp sm:px-10 lg:px-gutter">
+    <section id="after" aria-labelledby="after-title" class="on-dark relative flex min-h-[560px] scroll-mt-6 items-end overflow-hidden text-cream">
+      <img src="/images/works-06-dusk.jpg" alt="夕暮れの中で明かりが灯る木の家の外観" loading="lazy" class="absolute inset-0 size-full object-cover" />
+      <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(0deg,rgba(30,24,18,.78)_0%,rgba(30,24,18,.5)_55%,rgba(30,24,18,.2)_100%)] sm:bg-[linear-gradient(90deg,rgba(30,24,18,.72)_0%,rgba(30,24,18,.45)_55%,rgba(30,24,18,.15)_100%)]"></div>
+      <div data-reveal class="relative flex max-w-[620px] flex-col gap-6 px-6 py-14 sm:gap-7 sm:px-12 sm:py-16 lg:px-gutter lg:py-[88px]">
+        <span class="accent-line" aria-hidden="true"></span>
+        <span class="label-en flex gap-4"><span>04</span><span>AFTER MAINTENANCE</span></span>
+        <span class="font-serif text-[15px] font-medium tracking-[0.1em]">アフターメンテナンス</span>
+        <h2 id="after-title" class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2">建てたあとも、ずっと。</h2>
+        <div class="prose-body flex flex-col gap-5">
+          <p class="m-0">お引き渡しのあとも、定期的にお伺いして、<br class="max-sm:hidden" />住まいの状態を確認します。</p>
+          <p class="m-0">家のことで困ったときは、いつでもご連絡ください。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" class="wrap grid gap-10 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-16 lg:p-16 lg:py-section xl:grid-cols-[300px_minmax(0,1fr)] xl:px-indent">
+    <div data-reveal>
+      <SectionHeading label="FAQ" title="よくある質問" id="faq-title" />
+    </div>
+    <div data-reveal>
+      <Faq />
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

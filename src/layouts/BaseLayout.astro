@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import MenuOverlay from '../components/MenuOverlay.astro';
+import Footer from '../components/Footer.astro';
+import MobileCta from '../components/MobileCta.astro';
+import { meta, type PageKey } from '../data/site';
+
+interface Props {
+  current: PageKey;
+  /** ページ名（HOME 以外は「ページ名 | 木守舎」） */
+  title?: string;
+  description?: string;
+  /** スマホ下部の固定お問い合わせボタン（CONTACT では出さない） */
+  mobileCta?: boolean;
+}
+const { current, title, description = meta.description, mobileCta = true } = Astro.props;
+const pageTitle = title ? `${title} | ${meta.siteName}` : meta.title;
+const ogTitle = title ? pageTitle : meta.ogTitle;
+const ogDescription = title ? description : meta.ogDescription;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content={current === 'home' ? 'website' : 'article'} />
+    <meta property="og:site_name" content={meta.siteName} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content="/images/slide-1-living.jpg" />
+    <meta name="theme-color" content="#F6F2EA" />
+    <!-- サンプルサイトのため検索エンジンに登録しない（公開時は削除） -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-cream focus:p-3">本文へ移動</a>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {mobileCta && <MobileCta />}
+    <MenuOverlay current={current} />
+    <script>
+      import '../scripts/common';
+    </script>
+  </body>
+</html>

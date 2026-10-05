@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet data-dc-atomics>
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EA;font-family:"Noto Serif JP",serif;color:#2B2926;-webkit-font-smoothing:antialiased}
+a{color:#2B2926;text-decoration-color:#B08D62;text-underline-offset:6px}a:hover{color:#7A5F40}
+@keyframes kzZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes kzUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kzScroll{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes kzMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kzFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;background:#F6F2EA;width:1280px;margin:0 auto;overflow:hidden">
+<div style="position:relative">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:32px 64px;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></div>
+    </div>
+    <nav style="display:flex;background:#E9DFCC;border-radius:2px;padding:4px">
+      <a href="#" style="padding:10px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">HOME</a>
+      <a href="Komorisha%20Service.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">SERVICE</a>
+      <a href="Komorisha%20Company.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">COMPANY</a>
+      <a href="Komorisha%20Contact.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">CONTACT</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="Komorisha%20Contact.dc.html" style="padding:11px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:500 13px 'Noto Serif JP',serif;letter-spacing:.1em;text-decoration:none;transition:background .3s" style-hover="background:#45413c">見積り・相談</a>
+      <button onClick="{{ openB }}" aria-label="メニューを開く" style="width:38px;height:38px;background:#2B2926;border:0;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer"><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span></button>
+    </div>
+  </header>
+  <div aria-hidden="true" style="overflow:hidden;white-space:nowrap;margin-top:8px;font:500 86px/1 'Cormorant Garamond',serif;color:#E9DFCC;letter-spacing:-.01em;padding-left:56px;animation:kzFade 1.6s cubic-bezier(0.22,0.61,0.36,1) both">Where the Forest Becomes Home.</div>
+  <div onMouseEnter="{{ pauseSlides }}" onMouseLeave="{{ resumeSlides }}" style="position:relative;margin:40px 64px 0;height:520px;overflow:hidden;background:#E9DFCC">
+    <sc-for list="{{ slides }}" as="s" hint-placeholder-count="4">
+      <div style="position:absolute;inset:0;opacity:{{ s.op }};transform:scale({{ s.sc }});transition:opacity 1.6s cubic-bezier(0.22,0.61,0.36,1),transform 6s cubic-bezier(0.22,0.61,0.36,1);pointer-events:{{ s.pe }}">
+        <image-slot id="{{ s.id }}" shape="rect" placeholder="{{ s.ph }}" src="{{ s.src }}" style="width:100%;height:100%"></image-slot>
+      </div>
+    </sc-for>
+    <div style="position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:16px;padding:8px 14px;background:rgba(60,50,40,.55);backdrop-filter:blur(8px);border-radius:2px;color:#F6F2EA;z-index:2">
+      <span style="font:500 13px 'Cormorant Garamond',serif;letter-spacing:.15em">{{ slideNo }} / {{ slideTotal }}</span>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ slides }}" as="s" hint-placeholder-count="4">
+          <button onClick="{{ s.go }}" aria-label="{{ s.label }}" style="width:{{ s.bw }};height:2px;padding:0;border:0;background:#F6F2EA;opacity:{{ s.bop }};cursor:pointer;transition:all .3s"></button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:150px minmax(0,1fr) 340px;gap:40px;padding:56px 64px 64px;align-items:start;animation:kzUp 1s .6s cubic-bezier(0.22,0.61,0.36,1) both">
+    <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;padding-top:14px">INTRODUCTION</span>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h1 style="margin:0;font:500 54px/1.4 'Shippori Mincho',serif;letter-spacing:.08em;white-space:nowrap">森の恵みで、<br>ずっと暮らす家を。</h1>
+      <p style="margin:0;font:500 18px/1.8 'Noto Serif JP',serif;letter-spacing:.15em">静岡の天竜杉・天竜ヒノキで建てる、注文住宅。</p>
+      <a href="Komorisha%20Contact.dc.html" style="align-self:flex-start;display:flex;align-items:center;gap:48px;padding:16px 40px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:500 15px 'Noto Serif JP',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#45413c">見積り・相談はこちら<span style="font:500 16px 'Cormorant Garamond',serif">→</span></a>
+    </div>
+    <a href="#" style="display:flex;flex-direction:column;gap:12px;padding:24px 0;border-top:1px solid #2B2926;border-bottom:1px solid #D6CBB5;text-decoration:none">
+      <span style="display:flex;gap:20px;font:600 14px 'Cormorant Garamond',serif;letter-spacing:.15em"><span>PICKUP NEWS</span><span style="font-weight:500;color:#6B6760">2026.10.05</span></span>
+      <span style="display:flex;justify-content:space-between;gap:16px;font:400 15px/1.7 'Noto Serif JP',serif;letter-spacing:.08em"><span style="text-decoration:underline;text-decoration-color:#B08D62">完成見学会のお知らせ（ダミー）</span><span style="font:500 18px 'Cormorant Garamond',serif">→</span></span>
+    </a>
+  </div>
+  <div style="position:relative;margin:0 64px;aspect-ratio:16/7;overflow:hidden;background:#E9DFCC">
+    <img src="images/hero-family.jpg" alt="山並みを望む木の家のダイニングで食事をする家族" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kzZoom 1.6s cubic-bezier(0.22,0.61,0.36,1) both">
+  </div>
+  <sc-if value="{{ menuB }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:#F6F2EA;z-index:10;padding:32px 64px;display:flex;flex-direction:column;animation:kzFade .4s cubic-bezier(0.22,0.61,0.36,1) both">
+      <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeMenu }}" aria-label="メニューを閉じる" style="width:38px;height:38px;background:#2B2926;color:#F6F2EA;border:0;border-radius:2px;font:500 20px 'Cormorant Garamond',serif;cursor:pointer">×</button></div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 32px">
+        <nav style="display:flex;flex-direction:column;gap:20px">
+          <a href="#" style="font:500 56px/1 'Cormorant Garamond',serif;text-decoration:none">Home</a>
+          <a href="#" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Service</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">事業内容</span></a>
+          <a href="Komorisha%20Company.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Company</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">会社概要</span></a>
+          <a href="Komorisha%20Contact.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Contact</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">お問い合わせ</span></a>
+        </nav>
+        <div style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #D6CBB5;padding-left:56px">
+          <span style="font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em">TEL</span>
+          <a href="tel:0530000000" style="font:500 36px 'Cormorant Garamond',serif;text-decoration:none;letter-spacing:.06em">053-000-0000</a>
+          <span style="font:400 14px/1.7 'Noto Serif JP',serif;letter-spacing:.08em">受付 9:00〜18:00・水曜定休</span>
+          <a href="#" style="margin-top:24px;font:400 14px 'Noto Serif JP',serif;letter-spacing:.08em;text-decoration:underline;text-decoration-color:#B08D62">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;padding:128px 96px 128px 128px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:32px">
+    <span style="width:120px;height:3px;background:#B08D62"></span>
+    <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">ABOUT</span>
+    <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">静岡の木と、暮らす。</h2>
+    <div style="display:flex;flex-direction:column;gap:24px;font:400 16px/2.2 'Noto Serif JP',serif;letter-spacing:.08em">
+      <p style="margin:0">私たちは、静岡の森が育てた木で家を建てる会社です。<br>柱や梁には、地元の天竜杉・天竜ヒノキを使います。<br>森の近くで育った木は、住まいになっても、<br>ゆっくり呼吸を続けます。</p>
+      <p style="margin:0">家づくりは、完成して終わりではありません。<br>10年後も、30年後も、家族の暮らしに寄り添えるように。<br>設計、施工、アフターメンテナンスまで、<br>社内のスタッフが一貫して担当します。</p>
+      <p style="margin:0">木を守り、暮らしを守る。<br>それが「木守舎」という名前に込めた思いです。</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;font:500 22px 'Cormorant Garamond',serif;letter-spacing:.1em;padding:20px 0;border-top:1px solid #D6CBB5;border-bottom:1px solid #D6CBB5"><span>Forest</span><span style="color:#B08D62">/</span><span>Craft</span><span style="color:#B08D62">/</span><span>Home</span></div>
+    <a href="#" style="align-self:flex-start;font:400 15px 'Noto Serif JP',serif;letter-spacing:.08em;text-decoration:underline;text-decoration-color:#B08D62">会社概要を見る →</a>
+  </div>
+  <div style="position:relative;height:720px">
+    <img src="images/slide-4-carpenter.jpg" alt="鉋で木材を削る大工の手元" style="position:absolute;left:0;top:200px;width:300px;aspect-ratio:3/4;object-fit:cover;object-position:30% 50%;background:#E9DFCC">
+    <img src="images/about-meeting-2.jpg" alt="打ち合わせをするスタッフとご家族の後ろ姿" style="position:absolute;left:225px;top:30px;width:300px;aspect-ratio:3/4;object-fit:cover;background:#ddd0b8">
+  </div>
+</div>
+<div style="padding:0 0 128px;display:flex;flex-direction:column;gap:48px">
+  <div style="display:flex;flex-direction:column;gap:16px;padding:0 128px">
+    <span style="width:120px;height:3px;background:#B08D62"></span>
+    <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;margin-top:16px">WORKS</span>
+    <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">暮らしのイメージ</h2>
+  </div>
+  <div style="overflow:hidden">
+    <div style="display:flex;width:max-content;gap:24px;animation:kzMarquee 55s linear infinite" style-hover="animation-play-state:paused">
+      <sc-for list="{{ worksLoop }}" as="w" hint-placeholder-count="6">
+        <figure style="margin:0;flex:none;width:400px;display:flex;flex-direction:column;gap:12px">
+          <img src="{{ w.src }}" alt="{{ w.alt }}" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#E9DFCC">
+          <figcaption style="display:flex;gap:12px;font:400 13px/1.7 'Noto Serif JP',serif;letter-spacing:.06em"><span style="font:500 14px/1.6 'Cormorant Garamond',serif;color:#6B6760">{{ w.no }}</span>{{ w.cap }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</div>
+<div style="position:relative;overflow:hidden;padding:128px 96px 144px;color:#F6F2EA">
+  <div aria-hidden="true" style="position:absolute;inset:-40px;background:radial-gradient(circle at 70% 25%,#93795a 0,transparent 50%),radial-gradient(circle at 15% 80%,#6d5a3f 0,transparent 55%),#5a4733;filter:blur(30px)"></div>
+  <div style="position:absolute;inset:0;background:rgba(30,24,18,.35)"></div>
+  <img src="images/philosophy-lumber.jpg" alt="積まれた天竜杉の角材" style="position:absolute;top:0;right:0;width:320px;aspect-ratio:4/3;object-fit:cover;background:#E9DFCC">
+  <div style="position:relative;display:flex;flex-direction:column;gap:80px">
+    <div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-right:300px">
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;padding-top:12px">PHILOSOPHY</span>
+      <div style="display:flex;flex-direction:column;gap:20px"><h2 style="margin:0;font:500 52px/1.3 'Cormorant Garamond',serif">Rooted in the Forest,<br>Built for Life.</h2><span style="font:500 20px/1.5 'Shippori Mincho',serif;letter-spacing:.12em">家づくりの考え方</span></div>
+    </div>
+    <div style="display:flex;justify-content:center">
+      <sc-for list="{{ phil }}" as="p" hint-placeholder-count="3">
+        <div style="flex:none;width:366px;margin-left:{{ p.ml }};display:flex;flex-direction:column;align-items:center;gap:28px">
+          <div style="width:366px;height:366px;border:1px solid #F6F2EA;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><span style="font:500 16px 'Cormorant Garamond',serif;letter-spacing:.2em">{{ p.no }}</span><span style="font:600 24px 'Cormorant Garamond',serif;letter-spacing:.25em">{{ p.en }}</span><span style="font:500 17px/1.7 'Shippori Mincho',serif;letter-spacing:.15em">{{ p.jp }}</span></div>
+          <p style="margin:0;width:260px;font:400 14px/2 'Noto Serif JP',serif;letter-spacing:.06em">{{ p.note }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+  <footer style="margin-top:128px;background:#7A5F40;color:#F6F2EA;padding:72px 64px 40px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></div>
+        </div>
+        <p style="margin:0;font:400 14px/2 'Noto Serif JP',serif;letter-spacing:.06em">運営：株式会社 木守舎　〒430-0000 静岡県浜松市中央区○○町1-2-3（ダミー）<br>TEL 053-000-0000（ダミー）　営業時間 9:00〜18:00・水曜定休（ダミー）</p>
+      </div>
+      <nav style="display:flex;gap:32px">
+        <a href="Komorisha%20Top.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">HOME</a>
+        <a href="Komorisha%20Service.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">SERVICE</a>
+        <a href="Komorisha%20Company.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">COMPANY</a>
+        <a href="Komorisha%20Contact.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">CONTACT</a>
+        <a href="#" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">Instagram</a>
+      </nav>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(246,242,234,.4);font:400 13px 'Noto Serif JP',serif;letter-spacing:.06em">
+      <a href="#" style="color:#F6F2EA;text-decoration:underline;text-decoration-color:#E9DFCC">プライバシーポリシー</a>
+      <span style="font:500 13px 'Cormorant Garamond',serif;letter-spacing:.1em">© KOMORISHA Co., Ltd.（ダミー）</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280}}">
+class Component extends DCLogic {
+  state = { menu: null };
+  works = [
+    { no: '01', src: 'images/works-01-living.jpg', cap: '木のぬくもりが広がるリビング', alt: '無垢の床と大きな窓があるリビング' },
+    { no: '02', src: 'images/works-02-atrium.jpg', cap: '光の入る吹き抜け', alt: '高い天井に木の梁が見える吹き抜け' },
+    { no: '03', src: 'images/works-03-dining.jpg', cap: '家族が集まるダイニング', alt: '木のテーブルが置かれたダイニング' },
+    { no: '04', src: 'images/works-04-entrance.jpg', cap: '杉の香る玄関', alt: '杉板の壁が見える玄関' },
+    { no: '05', src: 'images/works-05-engawa.jpg', cap: '庭とつながる縁側', alt: '庭に面した木の縁側' },
+    { no: '06', src: 'images/works-06-dusk.jpg', cap: '夕暮れの外観', alt: '夕暮れの中で明かりが灯る木の家の外観' }
+  ];
+  phil = [
+    { no: '01', src: 'images/works-01-living.jpg', en: 'WOOD', jp: '地元の木を使う', ml: '0px', note: '天竜杉・天竜ヒノキを、構造材から内装まで、暮らしの近くに取り入れます。', short: '構造材から内装まで、天竜の木を。' },
+    { no: '02', src: 'images/works-02-atrium.jpg', en: 'CRAFT', jp: '顔の見える家づくり', ml: '-30px', note: '設計・現場・アフターまで、社内のスタッフが一貫して担当します。', short: '設計からアフターまで、同じスタッフが。' },
+    { no: '03', src: 'images/works-03-dining.jpg', en: 'CARE', jp: '長く住める家', ml: '-30px', note: '完成後も定期的に点検し、10年後、30年後も安心して暮らせるよう寄り添います。', short: '10年後、30年後も安心して暮らせるように。' }
+  ];
+  slideDefs = [
+    { id: 'hero-slide-1', ph: 'スライド1：木の香るリビング', src: 'images/slide-1-living.jpg' },
+    { id: 'hero-slide-2', ph: 'スライド2：吹き抜けと梁', src: 'images/slide-2-atrium.jpg' },
+    { id: 'hero-slide-3', ph: 'スライド3：天竜杉の外観', src: 'images/slide-3-exterior.jpg' },
+    { id: 'hero-slide-4', ph: 'スライド4：大工の手元', src: 'images/slide-4-carpenter.jpg' }
+  ];
+  componentDidMount() {
+    this.setState({ slide: 0 });
+    this.timer = setInterval(() => {
+      if (!this.paused) this.setState(s => ({ slide: ((s.slide || 0) + 1) % this.slideDefs.length }));
+    }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const cur = this.state.slide || 0;
+    const slides = this.slideDefs.map((d, i) => ({
+      ...d, op: i === cur ? 1 : 0, sc: i === cur ? 1 : 1.04, pe: i === cur ? 'auto' : 'none',
+      bw: i === cur ? '28px' : '12px', bop: i === cur ? 1 : 0.5,
+      label: `スライド${i + 1}を表示`, go: () => this.setState({ slide: i })
+    }));
+    const extra = {
+      slides, slideNo: String(cur + 1).padStart(2, '0'), slideTotal: String(slides.length).padStart(2, '0'),
+      pauseSlides: () => { this.paused = true; }, resumeSlides: () => { this.paused = false; }
+    };
+    return { ...extra, ...this.baseVals() };
+  }
+  baseVals() {
+    const m = this.state.menu;
+    const set = v => () => this.setState({ menu: v });
+    return {
+      worksLoop: [...this.works, ...this.works],
+      phil: this.phil,
+      menuA: m === 'a', menuB: m === 'b', menuC: m === 'c',
+      openA: set('a'), openB: set('b'), openC: set('c'), closeMenu: set(null)
+    };
+  }
+}
+</script>
+</body>
+</html>

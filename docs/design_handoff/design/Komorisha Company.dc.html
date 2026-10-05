@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Noto+Serif+JP:wght@400;500&amp;family=Shippori+Mincho:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EA;font-family:"Noto Serif JP",serif;color:#2B2926;-webkit-font-smoothing:antialiased}
+a{color:#2B2926;text-decoration-color:#B08D62;text-underline-offset:6px}a:hover{color:#7A5F40}
+@keyframes kzZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes kzUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kzFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;background:#F6F2EA;width:1280px;margin:0 auto;overflow:hidden">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:32px 64px;position:relative;z-index:2">
+    <a href="Komorisha%20Top.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none">
+      <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></span>
+    </a>
+    <nav style="display:flex;background:#E9DFCC;border-radius:2px;padding:4px">
+      <a href="Komorisha%20Top.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">HOME</a>
+      <a href="Komorisha%20Service.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">SERVICE</a>
+      <a href="Komorisha%20Company.dc.html" aria-current="page" style="padding:10px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">COMPANY</a>
+      <a href="Komorisha%20Contact.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">CONTACT</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="Komorisha%20Contact.dc.html" style="padding:11px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:500 13px 'Noto Serif JP',serif;letter-spacing:.1em;text-decoration:none;transition:background .3s" style-hover="background:#45413c">見積り・相談</a>
+      <button onClick="{{ openMenu }}" aria-label="メニューを開く" style="width:38px;height:38px;background:#2B2926;border:0;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer"><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span></button>
+    </div>
+  </header>
+
+  <section data-screen-label="Company title" style="display:flex;flex-direction:column">
+    <div aria-hidden="true" style="overflow:hidden;white-space:nowrap;margin-top:8px;font:500 86px/1 'Cormorant Garamond',serif;color:#E9DFCC;letter-spacing:-.01em;padding-left:56px;animation:kzFade 1.6s cubic-bezier(0.22,0.61,0.36,1) both">Guarding Wood, Guarding Life.</div>
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:48px 64px 64px;animation:kzUp 1s .3s cubic-bezier(0.22,0.61,0.36,1) both">
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;padding-top:12px">COMPANY</span>
+      <h1 style="margin:0;font:500 48px/1.4 'Shippori Mincho',serif;letter-spacing:.08em">会社概要</h1>
+    </div>
+    <div style="position:relative;margin:0 64px;aspect-ratio:16/6;overflow:hidden;background:#E9DFCC">
+      <img src="images/company-hero.jpg" alt="山あいに建つ木造の事務所と、その前に立つ代表" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kzZoom 1.6s cubic-bezier(0.22,0.61,0.36,1) both">
+    </div>
+  </section>
+
+  <section id="message" data-screen-label="01 Message" style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;padding:128px 96px 128px 128px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:32px">
+      <span style="width:120px;height:3px;background:#B08D62"></span>
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">MESSAGE</span>
+      <span style="font:500 15px 'Noto Serif JP',serif;letter-spacing:.1em">代表メッセージ</span>
+      <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">木を守り、暮らしを守る。</h2>
+      <div style="display:flex;flex-direction:column;gap:24px;font:400 16px/2.2 'Noto Serif JP',serif;letter-spacing:.08em">
+        <p style="margin:0">木守舎は、「木を守り、暮らしを守る」という<br>思いから生まれました。</p>
+        <p style="margin:0">森で育った木が、家になり、家族の時間を支える。<br>その長い時間に責任を持てる会社でありたいと<br>考えています。</p>
+        <p style="margin:0">これからも、地元の木と、地元の暮らしを大切に、<br>一棟ずつ誠実に家づくりを続けます。</p>
+      </div>
+      <span style="align-self:flex-start;padding-top:20px;border-top:1px solid #D6CBB5;font:500 16px 'Shippori Mincho',serif;letter-spacing:.12em">代表取締役　○○　○○（ダミー）</span>
+    </div><div style="display:flex;justify-content:flex-end;padding-top:40px">
+      <img src="images/company-ceo.jpg" alt="図面を手に、木の家の室内から庭を眺める代表の後ろ姿" style="display:block;width:440px;aspect-ratio:3/4;object-fit:cover;background:#E9DFCC">
+    </div>
+    
+  </section>
+
+  <section id="profile" data-screen-label="02 Profile" style="background:#E9DFCC;padding:128px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:32px">
+      <span style="width:120px;height:3px;background:#B08D62"></span>
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">PROFILE</span>
+      <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">会社情報</h2>
+    </div>
+    <dl style="margin:0;display:grid;grid-template-columns:180px minmax(0,1fr);border-top:1px solid #2B2926">
+      <sc-for list="{{ info }}" as="r" hint-placeholder-count="10">
+        <dt style="padding:22px 0;border-bottom:1px solid #D6CBB5;font:500 15px/1.8 'Shippori Mincho',serif;letter-spacing:.1em">{{ r.k }}</dt>
+        <dd style="margin:0;padding:22px 0;border-bottom:1px solid #D6CBB5;font:400 15px/1.8 'Noto Serif JP',serif;letter-spacing:.06em">{{ r.v }}</dd>
+      </sc-for>
+    </dl>
+  </section>
+
+  <section id="history" data-screen-label="03 History" style="padding:128px 64px;display:flex;flex-direction:column;gap:72px">
+    <div style="display:flex;flex-direction:column;gap:32px;padding:0 64px">
+      <span style="width:120px;height:3px;background:#B08D62"></span>
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">HISTORY</span>
+      <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">沿革</h2>
+    </div>
+    <ol style="margin:0;padding:0;list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+      <span aria-hidden="true" style="position:absolute;left:0;right:0;top:72px;height:1px;background:#2B2926"></span>
+      <sc-for list="{{ history }}" as="y" hint-placeholder-count="5">
+        <li style="position:relative;display:flex;flex-direction:column;gap:20px;padding:0 24px 0 64px">
+          <span style="font:500 44px/1 'Cormorant Garamond',serif;letter-spacing:.02em">{{ y.year }}</span>
+          <span style="width:11px;height:11px;border-radius:50%;background:{{ y.dot }};border:1px solid #2B2926;margin-top:2px;position:relative;box-sizing:border-box"></span>
+          <p style="margin:0;font:400 15px/1.9 'Noto Serif JP',serif;letter-spacing:.06em">{{ y.text }}</p>
+        </li>
+      </sc-for>
+    </ol>
+    <span style="padding:0 64px;font:400 13px 'Noto Serif JP',serif;letter-spacing:.06em;color:#6B6760">※沿革はすべてダミーです。</span>
+  </section>
+
+  <section id="access" data-screen-label="04 Access" style="padding:0 64px 128px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:64px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:32px;padding:0 0 0 64px">
+      <span style="width:120px;height:3px;background:#B08D62"></span>
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">ACCESS</span>
+      <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">アクセス</h2>
+      <p style="margin:0;font:400 16px/2.2 'Noto Serif JP',serif;letter-spacing:.08em">〒430-0000<br>静岡県浜松市中央区○○町1-2-3（ダミー）</p>
+      <p style="margin:0;padding-top:20px;border-top:1px solid #D6CBB5;font:400 14px/2 'Noto Serif JP',serif;letter-spacing:.06em">お車でお越しの方は、敷地内の駐車場をご利用ください。（ダミー）</p>
+    </div>
+    <div role="img" aria-label="地図の表示枠" style="position:relative;min-height:420px;background:#E9DFCC;display:grid;place-items:center"><span style="position:absolute;inset:16px;border:1px solid #D6CBB5"></span><span style="font:600 12px 'Cormorant Garamond',serif;letter-spacing:.4em">MAP</span></div>
+  </section>
+
+  <section data-screen-label="Contact band" style="margin:0 64px;background:#E9DFCC;padding:96px 64px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:end">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">CONTACT</span>
+      <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">家づくりのご相談は、お気軽に。</h2>
+      <p style="margin:0;font:400 16px/2.2 'Noto Serif JP',serif;letter-spacing:.08em">土地探しがまだの方も、まずはお話を聞かせてください。<br>ご予算やご希望に合わせて、一緒に考えます。</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <a href="Komorisha%20Contact.dc.html" style="display:flex;align-items:center;justify-content:space-between;gap:32px;padding:18px 32px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:500 15px 'Noto Serif JP',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#45413c">見積り・相談はこちら<span style="font:500 16px 'Cormorant Garamond',serif">→</span></a>
+      <div style="display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid #D6CBB5">
+        <span style="font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em">TEL</span>
+        <a href="tel:0530000000" style="font:500 32px 'Cormorant Garamond',serif;letter-spacing:.06em;text-decoration:none">053-000-0000</a>
+        <span style="font:400 14px/1.7 'Noto Serif JP',serif;letter-spacing:.06em">受付 9:00〜18:00・水曜定休</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top:128px;background:#7A5F40;color:#F6F2EA;padding:72px 64px 40px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></div>
+        </div>
+        <p style="margin:0;font:400 14px/2 'Noto Serif JP',serif;letter-spacing:.06em">運営：株式会社 木守舎　〒430-0000 静岡県浜松市中央区○○町1-2-3（ダミー）<br>TEL 053-000-0000（ダミー）　営業時間 9:00〜18:00・水曜定休（ダミー）</p>
+      </div>
+      <nav style="display:flex;gap:32px">
+        <a href="Komorisha%20Top.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">HOME</a>
+        <a href="Komorisha%20Service.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">SERVICE</a>
+        <a href="Komorisha%20Company.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">COMPANY</a>
+        <a href="Komorisha%20Contact.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">CONTACT</a>
+        <a href="#" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">Instagram</a>
+      </nav>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(246,242,234,.4);font:400 13px 'Noto Serif JP',serif;letter-spacing:.06em">
+      <a href="#" style="color:#F6F2EA;text-decoration:underline;text-decoration-color:#E9DFCC">プライバシーポリシー</a>
+      <span style="font:500 13px 'Cormorant Garamond',serif;letter-spacing:.1em">© KOMORISHA Co., Ltd.（ダミー）</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:#F6F2EA;z-index:10;padding:32px 64px;display:flex;flex-direction:column;animation:kzFade .4s cubic-bezier(0.22,0.61,0.36,1) both">
+      <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeMenu }}" aria-label="メニューを閉じる" style="width:38px;height:38px;background:#2B2926;color:#F6F2EA;border:0;border-radius:2px;font:500 20px 'Cormorant Garamond',serif;cursor:pointer">×</button></div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 32px">
+        <nav style="display:flex;flex-direction:column;gap:20px">
+          <a href="Komorisha%20Top.dc.html" style="font:500 56px/1 'Cormorant Garamond',serif;text-decoration:none">Home</a>
+          <a href="Komorisha%20Service.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Service</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">事業内容</span></a>
+          <a href="Komorisha%20Company.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Company</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">会社概要</span></a>
+          <a href="Komorisha%20Contact.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Contact</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">お問い合わせ</span></a>
+        </nav>
+        <div style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #D6CBB5;padding-left:56px">
+          <span style="font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em">TEL</span>
+          <a href="tel:0530000000" style="font:500 36px 'Cormorant Garamond',serif;text-decoration:none;letter-spacing:.06em">053-000-0000</a>
+          <span style="font:400 14px/1.7 'Noto Serif JP',serif;letter-spacing:.08em">受付 9:00〜18:00・水曜定休</span>
+          <a href="#" style="margin-top:24px;font:400 14px 'Noto Serif JP',serif;letter-spacing:.08em;text-decoration:underline;text-decoration-color:#B08D62">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280}}">
+class Component extends DCLogic {
+  state = { menu: false };
+  info = [
+    { k: '社名', v: '株式会社 木守舎（KOMORISHA Co., Ltd.）' },
+    { k: '創業', v: '2022年（ダミー）' },
+    { k: '代表者', v: '代表取締役　○○　○○（ダミー）' },
+    { k: '従業員数', v: '約30名（ダミー）' },
+    { k: '所在地', v: '〒430-0000 静岡県浜松市中央区○○町1-2-3（ダミー）' },
+    { k: '電話番号', v: '053-000-0000（ダミー）' },
+    { k: '営業時間', v: '9:00〜18:00（水曜定休）（ダミー）' },
+    { k: '対応エリア', v: '静岡県内（西部・中部を中心に、ご相談に応じて県内全域）' },
+    { k: '事業内容', v: '注文住宅の設計・施工、アフターメンテナンス' },
+    { k: '許認可', v: '建設業許可番号（ダミー・実際の案件では正式な番号を記載）' }
+  ];
+  history = [
+    { year: '2022', text: '静岡県浜松市にて創業' },
+    { year: '2023', text: '設計部門を拡充' },
+    { year: '2024', text: '初の完成見学会を開催' },
+    { year: '2025', text: 'スタッフが30名に' },
+    { year: '2026', text: '創業5年目を迎える' }
+  ];
+  renderVals() {
+    return {
+      info: this.info,
+      history: this.history.map((h, i) => ({ ...h, dot: i === this.history.length - 1 ? '#2B2926' : '#F6F2EA' })),
+      menuOpen: this.state.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

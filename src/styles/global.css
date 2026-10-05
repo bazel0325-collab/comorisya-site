@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/*
+ * Design Tokens（design_handoff README / DESIGN.md より）
+ * 色・フォント・余白・動きはここに集約し、コンポーネントでは Tailwind のクラスとして使う。
+ * 例: bg-surface / text-ink / border-line / font-en / p-gutter / ease-wood
+ */
+@theme {
+  /* Colors */
+  --color-cream: #f6f2ea; /* Background（生成り）・写真上の文字 */
+  --color-surface: #e9dfcc; /* Surface（淡い木目ベージュ） */
+  --color-dark: #7a5f40; /* Primary Dark（フッター） */
+  --color-ink: #2b2926; /* Text Main・主ボタン */
+  --color-ink-hover: #45413c; /* 主ボタン hover */
+  --color-muted: #6b6760; /* Text Muted（Surface 上では使わない） */
+  --color-accent: #b08d62; /* Accent（線・下線のみ。文字には使わない） */
+  --color-line: #d6cbb5; /* Border */
+  --color-error: #a5503a; /* Error */
+  --color-overlay: rgb(30 24 18 / 0.35); /* 写真の暗幕 */
+  --color-glass: rgb(60 50 40 / 0.55); /* 半透明カード */
+
+  /* Fonts */
+  --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; /* 日本語見出し */
+  --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; /* 本文 */
+  --font-en: "Cormorant Garamond", "Shippori Mincho", serif; /* 英語見出し・ラベル・数字 */
+
+  /* Type scale */
+  --text-display: 86px; /* ページ英語装飾見出し */
+  --text-display--line-height: 1;
+  --text-h1: 54px;
+  --text-h1--line-height: 1.4;
+  --text-h1-sub: 48px; /* 下層ページの h1 */
+  --text-h1-sub--line-height: 1.4;
+  --text-h2: 32px;
+  --text-h2--line-height: 1.5;
+  --text-h3: 22px;
+  --text-h3--line-height: 1.6;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.9;
+  --text-body: 16px;
+  --text-body--line-height: 2.2;
+  --text-label: 15px;
+  --text-label--line-height: 1.5;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.7;
+
+  /* Letter spacing */
+  --tracking-body: 0.08em;
+  --tracking-nav: 0.12em;
+  --tracking-lead: 0.15em;
+  --tracking-label: 0.2em;
+  --tracking-logo: 0.35em;
+
+  /* Spacing（8px グリッド） */
+  --spacing-section: 128px; /* セクション上下（PC） */
+  --spacing-section-sp: 72px; /* セクション上下（スマホ） */
+  --spacing-gutter: 64px; /* ヘッダー・写真の左右（PC） */
+  --spacing-gutter-sp: 20px; /* 同（スマホ） */
+  --spacing-indent: 128px; /* 本文ブロックの左端（PC） */
+
+  /* Radius */
+  --radius-ui: 2px; /* ボタン・ナビ */
+
+  /* Motion */
+  --ease-wood: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-fade: kz-fade 1.6s var(--ease-wood) both;
+  --animate-zoom: kz-zoom 1.6s var(--ease-wood) both;
+  --animate-up: kz-up 1s var(--ease-wood) both;
+
+  @keyframes kz-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes kz-zoom {
+    from { opacity: 0; transform: scale(1.06); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes kz-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ページの最大幅（デザインは 1280px 固定。それ以上は中央寄せ） */
+@utility wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* アクセントライン（120px × 3px） */
+@utility accent-line {
+  display: block;
+  width: 120px;
+  height: 3px;
+  background: var(--color-accent);
+}
+
+/* 英語の小ラベル（ABOUT / SERVICE など） */
+@utility label-en {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.5;
+}
+
+/* 本文 */
+@utility prose-body {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: var(--tracking-body);
+  @media (width >= 40rem) {
+    font-size: var(--text-body);
+  }
+}
+
+/* アクセント色の下線リンク */
+@utility link-under {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 6px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a {
+    color: inherit;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 6px;
+  }
+  a:hover {
+    color: var(--color-dark);
+  }
+  img {
+    display: block;
+  }
+  /* キーボード操作時のフォーカスリングは消さない */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-cream);
+  }
+  ::selection {
+    background: var(--color-surface);
+  }
+}
+
+/* スクロールで現れる要素（DESIGN.md §5 モーション: 下から16px、0.8s、一度だけ） */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s var(--ease-wood),
+    transform 0.8s var(--ease-wood);
+  transition-delay: var(--reveal-delay, 0s);
+}
+html.js [data-reveal="scale"] {
+  transform: translateY(16px) scale(0.97);
+}
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* スクロールバーを隠す（横に流れる写真帯） */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* PC（1280px〜）でだけ有効にする改行。それ未満は自然な折り返しに任せる */
+.br-pc {
+  display: none;
+}
+@media (width >= 80rem) {
+  .br-pc {
+    display: inline;
+  }
+}

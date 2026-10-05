@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Noto+Serif+JP:wght@400;500&amp;family=Shippori+Mincho:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EA;font-family:"Noto Serif JP",serif;color:#2B2926;-webkit-font-smoothing:antialiased}
+a{color:#2B2926;text-decoration-color:#B08D62;text-underline-offset:6px}a:hover{color:#7A5F40}
+@keyframes kzZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes kzUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kzFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position:relative;background:#F6F2EA;width:1280px;margin:0 auto;overflow:hidden">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:32px 64px;position:relative;z-index:2">
+    <a href="Komorisha%20Top.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none">
+      <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></span>
+    </a>
+    <nav style="display:flex;background:#E9DFCC;border-radius:2px;padding:4px">
+      <a href="Komorisha%20Top.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">HOME</a>
+      <a href="Komorisha%20Service.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">SERVICE</a>
+      <a href="Komorisha%20Company.dc.html" style="padding:10px 24px;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none;transition:background .3s" style-hover="background:#F6F2EA">COMPANY</a>
+      <a href="Komorisha%20Contact.dc.html" aria-current="page" style="padding:10px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">CONTACT</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="Komorisha%20Contact.dc.html" style="padding:11px 24px;background:#2B2926;color:#F6F2EA;border-radius:2px;font:500 13px 'Noto Serif JP',serif;letter-spacing:.1em;text-decoration:none;transition:background .3s" style-hover="background:#45413c">見積り・相談</a>
+      <button onClick="{{ openMenu }}" aria-label="メニューを開く" style="width:38px;height:38px;background:#2B2926;border:0;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer"><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span><span style="width:14px;height:1px;background:#F6F2EA"></span></button>
+    </div>
+  </header>
+
+  <section data-screen-label="Contact title" style="display:flex;flex-direction:column">
+    <div aria-hidden="true" style="overflow:hidden;white-space:nowrap;margin-top:8px;font:500 86px/1.1 'Cormorant Garamond',serif;color:#E9DFCC;letter-spacing:-.01em;padding-left:56px;animation:kzFade 1.6s cubic-bezier(0.22,0.61,0.36,1) both">Begin with a Conversation.</div>
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:48px 64px 96px;animation:kzUp 1s .3s cubic-bezier(0.22,0.61,0.36,1) both">
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;padding-top:12px">CONTACT</span>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h1 style="margin:0;font:500 48px/1.4 'Shippori Mincho',serif;letter-spacing:.08em">お問い合わせ・お見積り依頼</h1>
+        <p style="margin:0;font:500 18px/1.9 'Noto Serif JP',serif;letter-spacing:.12em">まずはお気軽にご相談ください。<br>ご予算や土地が決まっていなくても大丈夫です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Form" style="display:grid;grid-template-columns:340px minmax(0,1fr);gap:96px;padding:0 128px 128px;align-items:start">
+    <aside style="position:sticky;top:32px;display:flex;flex-direction:column;gap:28px;padding:40px 36px;background:#E9DFCC">
+      <span style="width:120px;height:3px;background:#B08D62"></span>
+      <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">TEL</span>
+      <h2 style="margin:0;font:500 22px/1.6 'Shippori Mincho',serif;letter-spacing:.08em">お電話でも承ります</h2>
+      <a href="tel:0530000000" style="font:500 38px/1 'Cormorant Garamond',serif;letter-spacing:.06em;text-decoration:none">053-000-0000</a>
+      <span style="padding-top:20px;border-top:1px solid #D6CBB5;font:400 14px/1.9 'Noto Serif JP',serif;letter-spacing:.06em">受付時間 9:00〜18:00（水曜定休）（ダミー）</span>
+    </aside>
+
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:36px;padding-top:8px;border-top:1px solid #2B2926;padding-top:48px">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 28px">
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">お名前<span style="padding:2px 8px;border:1px solid #B08D62;border-radius:2px;font:500 11px 'Noto Serif JP',serif;letter-spacing:.1em">必須</span></span><input type="text" name="name" autocomplete="name" placeholder="例）静岡 太郎" value="{{ v.name }}" onChange="{{ on.name }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.name }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s" style-focus="border-color:#2B2926"><sc-if value="{{ hasErr.name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.name }}</span></sc-if></label>
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">フリガナ<span style="padding:2px 8px;border:1px solid #B08D62;border-radius:2px;font:500 11px 'Noto Serif JP',serif;letter-spacing:.1em">必須</span></span><input type="text" name="kana" autocomplete="off" placeholder="例）シズオカ タロウ" value="{{ v.kana }}" onChange="{{ on.kana }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.kana }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s" style-focus="border-color:#2B2926"><sc-if value="{{ hasErr.kana }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.kana }}</span></sc-if></label>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">メールアドレス<span style="padding:2px 8px;border:1px solid #B08D62;border-radius:2px;font:500 11px 'Noto Serif JP',serif;letter-spacing:.1em">必須</span></span><input type="email" name="email" autocomplete="email" placeholder="例）example@example.com" value="{{ v.email }}" onChange="{{ on.email }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.email }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s" style-focus="border-color:#2B2926"><sc-if value="{{ hasErr.email }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.email }}</span></sc-if></label>
+        <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">電話番号<span style="font:400 12px 'Noto Serif JP',serif;letter-spacing:.1em;color:#6B6760">任意</span></span><input type="tel" name="tel" autocomplete="tel" placeholder="例）090-0000-0000" value="{{ v.tel }}" onChange="{{ on.tel }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.tel }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s" style-focus="border-color:#2B2926"><sc-if value="{{ hasErr.tel }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.tel }}</span></sc-if></label>
+        <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">ご相談内容<span style="padding:2px 8px;border:1px solid #B08D62;border-radius:2px;font:500 11px 'Noto Serif JP',serif;letter-spacing:.1em">必須</span></span><span style="position:relative;display:block"><select name="type" value="{{ v.type }}" onChange="{{ on.type }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.type }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s;appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px" style-focus="border-color:#2B2926"><option value="">選択してください</option><option value="新築のご相談">新築のご相談</option><option value="お見積りのご依頼">お見積りのご依頼</option><option value="土地探しのご相談">土地探しのご相談</option><option value="見学会のご予約">見学会のご予約</option><option value="その他">その他</option></select><span aria-hidden="true" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none;font:500 14px 'Cormorant Garamond',serif">▾</span></span><sc-if value="{{ hasErr.type }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.type }}</span></sc-if></label>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 28px">
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">建築予定地<span style="font:400 12px 'Noto Serif JP',serif;letter-spacing:.1em;color:#6B6760">任意</span></span><input type="text" name="area" autocomplete="off" placeholder="例）浜松市中央区（市区町村まででOK）" value="{{ v.area }}" onChange="{{ on.area }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.area }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s" style-focus="border-color:#2B2926"><sc-if value="{{ hasErr.area }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.area }}</span></sc-if></label>
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">ご予算の目安<span style="font:400 12px 'Noto Serif JP',serif;letter-spacing:.1em;color:#6B6760">任意</span></span><span style="position:relative;display:block"><select name="budget" value="{{ v.budget }}" onChange="{{ on.budget }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.budget }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s;appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px" style-focus="border-color:#2B2926"><option value="">選択してください</option><option value="未定">未定</option><option value="〜3,000万円">〜3,000万円</option><option value="3,000〜4,000万円">3,000〜4,000万円</option><option value="4,000万円〜">4,000万円〜</option></select><span aria-hidden="true" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none;font:500 14px 'Cormorant Garamond',serif">▾</span></span><sc-if value="{{ hasErr.budget }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.budget }}</span></sc-if></label>
+        </div>
+        <div role="radiogroup" aria-label="ご希望の連絡方法" style="display:flex;flex-direction:column;gap:10px">
+          <span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">ご希望の連絡方法<span style="font:400 12px 'Noto Serif JP',serif;letter-spacing:.1em;color:#6B6760">任意</span></span>
+          <div style="display:flex;gap:12px">
+            <sc-for list="{{ methods }}" as="m" hint-placeholder-count="2">
+              <button type="button" role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}" style="display:flex;align-items:center;gap:12px;padding:12px 28px 12px 20px;border:1px solid {{ m.bc }};background:{{ m.bg }};border-radius:2px;cursor:pointer;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:background .3s,border-color .3s"><span style="width:14px;height:14px;border-radius:50%;border:1px solid #2B2926;box-sizing:border-box;display:grid;place-items:center"><span style="width:6px;height:6px;border-radius:50%;background:{{ m.dot }}"></span></span><span style="flex:none;white-space:nowrap">{{ m.label }}</span></button>
+            </sc-for>
+          </div>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:10px"><span style="display:flex;align-items:center;gap:12px;font:500 15px 'Shippori Mincho',serif;letter-spacing:.08em">メッセージ<span style="font:400 12px 'Noto Serif JP',serif;letter-spacing:.1em;color:#6B6760">任意</span></span><textarea name="message" rows="6" placeholder="ご要望やご質問をご自由にお書きください。" value="{{ v.message }}" onChange="{{ on.message }}" style="width:100%;box-sizing:border-box;padding:14px 16px;background:transparent;border:1px solid {{ bc.message }};border-radius:2px;color:#2B2926;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;transition:border-color .3s;resize:vertical;line-height:1.9" style-focus="border-color:#2B2926"></textarea></label>
+        <div style="display:flex;flex-direction:column;gap:10px;padding:28px 0;border-top:1px solid #D6CBB5;border-bottom:1px solid #D6CBB5">
+          <label style="display:flex;align-items:center;gap:14px;cursor:pointer;font:400 15px/1.6 'Noto Serif JP',serif;letter-spacing:.06em">
+            <input type="checkbox" checked="{{ v.agree }}" onChange="{{ on.agree }}" style="width:18px;height:18px;margin:0;accent-color:#2B2926;cursor:pointer">
+            <span><a href="#" style="text-decoration:underline;text-decoration-color:#B08D62">個人情報の取り扱いについて</a>に同意する</span>
+            <span style="padding:2px 8px;border:1px solid #B08D62;border-radius:2px;font:500 11px 'Noto Serif JP',serif;letter-spacing:.1em">必須</span>
+          </label>
+          <sc-if value="{{ hasErr.agree }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 13px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">{{ err.agree }}</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <button type="submit" style="align-self:flex-start;display:flex;align-items:center;gap:64px;padding:18px 40px;background:#2B2926;color:#F6F2EA;border:0;border-radius:2px;font:500 15px 'Noto Serif JP',serif;letter-spacing:.12em;cursor:pointer;transition:background .3s" style-hover="background:#45413c">送信する<span style="font:500 16px 'Cormorant Garamond',serif">→</span></button>
+          <sc-if value="{{ anyErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font:400 14px/1.6 'Noto Serif JP',serif;letter-spacing:.06em;color:#A5503A">入力内容をご確認ください。</span></sc-if>
+          <p style="margin:0;font:400 13px/1.8 'Noto Serif JP',serif;letter-spacing:.06em;color:#6B6760">ご入力いただいた内容は、お問い合わせへの対応のみに使用します。</p>
+        </div>
+      </form>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:32px;padding:72px 0 24px;border-top:1px solid #2B2926;animation:kzUp 1s cubic-bezier(0.22,0.61,0.36,1) both">
+        <span style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em">THANK YOU</span>
+        <h2 style="margin:0;font:500 32px/1.5 'Shippori Mincho',serif;letter-spacing:.08em">お問い合わせ<br>ありがとうございました。</h2>
+        <p style="margin:0;font:400 16px/2.2 'Noto Serif JP',serif;letter-spacing:.08em">内容を確認のうえ、担当者より折り返しご連絡いたします。<br>しばらくお待ちください。</p>
+        <div style="display:flex;gap:40px;align-items:center;padding-top:24px;border-top:1px solid #D6CBB5">
+          <a href="Komorisha%20Top.dc.html" style="font:400 15px 'Noto Serif JP',serif;letter-spacing:.08em;text-decoration:underline;text-decoration-color:#B08D62">トップへ戻る →</a>
+          <button type="button" onClick="{{ reset }}" style="padding:0;background:none;border:0;cursor:pointer;font:400 13px 'Noto Serif JP',serif;letter-spacing:.06em;color:#6B6760;text-decoration:underline;text-decoration-color:#D6CBB5;text-underline-offset:6px">（確認用）フォームに戻る</button>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+<footer style="margin-top:128px;background:#7A5F40;color:#F6F2EA;padding:72px 64px 40px;display:flex;flex-direction:column;gap:56px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="木守舎"><path d="M6 22 L24 6 L42 22"></path><path d="M24 6 V42"></path><path d="M14 30 L24 22 L34 30"></path></svg>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 20px/1 'Shippori Mincho',serif;letter-spacing:.12em">木守舎</span><span style="font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.35em">KOMORISHA</span></div>
+        </div>
+        <p style="margin:0;font:400 14px/2 'Noto Serif JP',serif;letter-spacing:.06em">運営：株式会社 木守舎　〒430-0000 静岡県浜松市中央区○○町1-2-3（ダミー）<br>TEL 053-000-0000（ダミー）　営業時間 9:00〜18:00・水曜定休（ダミー）</p>
+      </div>
+      <nav style="display:flex;gap:32px">
+        <a href="Komorisha%20Top.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">HOME</a>
+        <a href="Komorisha%20Service.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">SERVICE</a>
+        <a href="Komorisha%20Company.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">COMPANY</a>
+        <a href="Komorisha%20Contact.dc.html" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">CONTACT</a>
+        <a href="#" style="color:#F6F2EA;font:600 15px 'Cormorant Garamond',serif;letter-spacing:.12em;text-decoration:none">Instagram</a>
+      </nav>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(246,242,234,.4);font:400 13px 'Noto Serif JP',serif;letter-spacing:.06em">
+      <a href="#" style="color:#F6F2EA;text-decoration:underline;text-decoration-color:#E9DFCC">プライバシーポリシー</a>
+      <span style="font:500 13px 'Cormorant Garamond',serif;letter-spacing:.1em">© KOMORISHA Co., Ltd.（ダミー）</span>
+    </div>
+  </footer>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:#F6F2EA;z-index:10;padding:32px 64px;display:flex;flex-direction:column;animation:kzFade .4s cubic-bezier(0.22,0.61,0.36,1) both">
+      <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeMenu }}" aria-label="メニューを閉じる" style="width:38px;height:38px;background:#2B2926;color:#F6F2EA;border:0;border-radius:2px;font:500 20px 'Cormorant Garamond',serif;cursor:pointer">×</button></div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 32px">
+        <nav style="display:flex;flex-direction:column;gap:20px">
+          <a href="Komorisha%20Top.dc.html" style="font:500 56px/1 'Cormorant Garamond',serif;text-decoration:none">Home</a>
+          <a href="Komorisha%20Service.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Service</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">事業内容</span></a>
+          <a href="Komorisha%20Company.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Company</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">会社概要</span></a>
+          <a href="Komorisha%20Contact.dc.html" style="display:flex;align-items:baseline;gap:20px;text-decoration:none"><span style="font:500 56px/1 'Cormorant Garamond',serif">Contact</span><span style="font:400 14px 'Noto Serif JP',serif;letter-spacing:.1em">お問い合わせ</span></a>
+        </nav>
+        <div style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #D6CBB5;padding-left:56px">
+          <span style="font:600 13px 'Cormorant Garamond',serif;letter-spacing:.2em">TEL</span>
+          <a href="tel:0530000000" style="font:500 36px 'Cormorant Garamond',serif;text-decoration:none;letter-spacing:.06em">053-000-0000</a>
+          <span style="font:400 14px/1.7 'Noto Serif JP',serif;letter-spacing:.08em">受付 9:00〜18:00・水曜定休</span>
+          <a href="#" style="margin-top:24px;font:400 14px 'Noto Serif JP',serif;letter-spacing:.08em;text-decoration:underline;text-decoration-color:#B08D62">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280}}">
+class Component extends DCLogic {
+  keys = ['name', 'kana', 'email', 'tel', 'type', 'area', 'budget', 'message', 'agree'];
+  blank = { name: '', kana: '', email: '', tel: '', type: '', area: '', budget: '', message: '', agree: false, method: 'メール' };
+  state = { menu: false, v: { ...this.blank }, errors: {}, tried: false, sent: false };
+  validate(v) {
+    const e = {};
+    if (!v.name.trim()) e.name = 'お名前を入力してください。';
+    if (!v.kana.trim()) e.kana = 'フリガナを入力してください。';
+    else if (!/^[ァ-ヶー\s　]+$/.test(v.kana.trim())) e.kana = 'カタカナで入力してください。';
+    if (!v.email.trim()) e.email = 'メールアドレスを入力してください。';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = 'メールアドレスの形式をご確認ください。';
+    if (v.tel.trim() && !/^[0-9０-９\-－ ]{10,14}$/.test(v.tel.trim())) e.tel = '電話番号の形式をご確認ください。';
+    if (!v.type) e.type = 'ご相談内容を選択してください。';
+    if (!v.agree) e.agree = '個人情報の取り扱いへの同意が必要です。';
+    return e;
+  }
+  set(k, val) {
+    this.setState(s => {
+      const v = { ...s.v, [k]: val };
+      return { v, errors: s.tried ? this.validate(v) : s.errors };
+    });
+  }
+  renderVals() {
+    const { v, errors, sent } = this.state;
+    const on = {}, err = {}, hasErr = {}, bc = {};
+    this.keys.forEach(k => {
+      on[k] = e => this.set(k, k === 'agree' ? e.target.checked : e.target.value);
+      err[k] = errors[k] || ''; hasErr[k] = !!errors[k];
+      bc[k] = errors[k] ? '#A5503A' : '#D6CBB5';
+    });
+    return {
+      v, on, err, hasErr, bc,
+      anyErr: Object.keys(errors).length > 0,
+      methods: ['メール', '電話'].map(m => {
+        const a = v.method === m;
+        return { label: m, on: a, bc: a ? '#2B2926' : '#D6CBB5', bg: a ? '#E9DFCC' : 'transparent', dot: a ? '#2B2926' : 'transparent', pick: () => this.set('method', m) };
+      }),
+      submit: e => {
+        e.preventDefault();
+        const errs = this.validate(this.state.v);
+        if (Object.keys(errs).length) { this.setState({ errors: errs, tried: true }); return; }
+        this.setState({ sent: true, errors: {} });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      reset: () => this.setState({ sent: false, tried: false, errors: {}, v: { ...this.blank } }),
+      sent, notSent: !sent,
+      menuOpen: this.state.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

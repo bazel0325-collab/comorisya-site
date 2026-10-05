@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import { company, nav } from '../data/site';
+---
+<footer class="on-dark mt-section-sp bg-dark text-cream lg:mt-section">
+  <div class="wrap flex flex-col gap-12 px-gutter-sp pt-16 pb-10 sm:px-10 lg:gap-14 lg:px-gutter lg:pt-[72px]">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-16">
+      <div class="flex flex-col gap-7">
+        <Logo class="self-start text-cream hover:text-cream" />
+        <p class="m-0 font-serif text-[14px] leading-[2] tracking-[0.06em]">
+          運営：{company.legalName}<span class="max-sm:hidden">　</span><br class="sm:hidden" />{company.zip} {company.address}<br />
+          TEL <a href={company.telHref} class="text-cream no-underline hover:text-cream">{company.tel}</a>（ダミー）<span class="max-sm:hidden">　</span><br class="sm:hidden" />営業時間 {company.hours}（ダミー）
+        </p>
+      </div>
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap gap-x-8 gap-y-4">
+        {nav.map((item) => (
+          <a href={item.href} class="font-en text-[15px] font-semibold tracking-nav text-cream no-underline hover:text-surface hover:underline">{item.en}</a>
+        ))}
+        <a href={company.instagram} class="font-en text-[15px] font-semibold tracking-nav text-cream no-underline hover:text-surface hover:underline">Instagram</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-4 border-t border-cream/40 pt-6 font-serif text-[13px] tracking-[0.06em] sm:flex-row sm:justify-between">
+      <a href={company.privacyPolicy} class="self-start text-cream underline decoration-surface underline-offset-[6px] hover:text-surface">プライバシーポリシー</a>
+      <span class="font-en text-[13px] font-medium tracking-[0.1em]">{company.copyright}</span>
+    </div>
+  </div>
+</footer>

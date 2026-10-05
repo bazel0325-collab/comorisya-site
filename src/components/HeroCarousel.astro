@@ -1,0 +1,103 @@
+---
+/** HOME ヒーローカルーセル（5秒ごと・フェード1.6s＋scale 1.04→1・ホバーで一時停止） */
+import { heroSlides } from '../data/site';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div
+  data-carousel
+  role="region"
+  aria-roledescription="カルーセル"
+  aria-label="施工イメージ"
+  class="relative mx-gutter-sp aspect-[4/5] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/10] lg:mx-gutter lg:aspect-auto lg:h-[520px]"
+>
+  {heroSlides.map((s, i) => (
+    <div
+      data-slide
+      role="group"
+      aria-roledescription="スライド"
+      aria-label={`${i + 1} / ${heroSlides.length}`}
+      aria-hidden={i === 0 ? 'false' : 'true'}
+      class:list={[
+        'absolute inset-0 transition-[opacity,transform] ease-wood [transition-duration:1.6s,6s]',
+        i === 0 ? 'scale-100 opacity-100' : 'pointer-events-none scale-[1.04] opacity-0',
+      ]}
+    >
+      <img
+        src={s.src}
+        alt={s.alt}
+        class="size-full object-cover"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+      />
+    </div>
+  ))}
+  <div class="absolute right-3 bottom-3 z-10 flex items-center gap-4 rounded-ui bg-glass px-3.5 py-2 text-cream backdrop-blur-[8px] sm:right-6 sm:bottom-5">
+    <span class="font-en text-[13px] font-medium tracking-[0.15em]" aria-live="polite">
+      <span data-slide-no>01</span> / {pad(heroSlides.length)}
+    </span>
+    <div class="flex items-center gap-2">
+      {heroSlides.map((_, i) => (
+        <button
+          type="button"
+          data-slide-dot={i}
+          aria-label={`スライド${i + 1}を表示`}
+          aria-current={i === 0 ? 'true' : undefined}
+          class="group relative flex h-6 cursor-pointer items-center border-0 bg-transparent p-0"
+        >
+          <span
+            class:list={[
+              'block h-0.5 bg-cream transition-all duration-300',
+              i === 0 ? 'w-7 opacity-100' : 'w-3 opacity-50',
+            ]}
+          ></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carousel]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-slide-dot]'));
+    const no = root.querySelector('[data-slide-no]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let cur = 0;
+    let paused = false;
+
+    const show = (next: number) => {
+      cur = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === cur;
+        s.classList.toggle('opacity-100', on);
+        s.classList.toggle('scale-100', on);
+        s.classList.toggle('opacity-0', !on);
+        s.classList.toggle('scale-[1.04]', !on);
+        s.classList.toggle('pointer-events-none', !on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach((d, i) => {
+        const on = i === cur;
+        const bar = d.firstElementChild as HTMLElement;
+        bar.classList.toggle('w-7', on);
+        bar.classList.toggle('opacity-100', on);
+        bar.classList.toggle('w-3', !on);
+        bar.classList.toggle('opacity-50', !on);
+        if (on) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      if (no) no.textContent = String(cur + 1).padStart(2, '0');
+    };
+
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    root.addEventListener('mouseenter', () => (paused = true));
+    root.addEventListener('mouseleave', () => (paused = false));
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+
+    window.setInterval(() => {
+      if (!paused && !reduced.matches && !document.hidden) show(cur + 1);
+    }, 5000);
+  }
+</script>

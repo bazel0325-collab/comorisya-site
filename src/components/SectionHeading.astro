@@ -1,0 +1,19 @@
+---
+/** セクション見出し：アクセントライン＋英語ラベル（＋番号）＋日本語サブ＋h2 */
+interface Props {
+  label: string;
+  no?: string;
+  sub?: string;
+  title?: string;
+  /** h2 の id（aria-labelledby 用） */
+  id?: string;
+  class?: string;
+}
+const { label, no, sub, title, id, class: className = '' } = Astro.props;
+---
+<div class:list={['flex flex-col gap-6 sm:gap-8', className]}>
+  <span class="accent-line" aria-hidden="true"></span>
+  <span class="label-en flex gap-4">{no && <span>{no}</span>}<span>{label}</span></span>
+  {sub && <span class="font-serif text-[15px] font-medium tracking-[0.1em]">{sub}</span>}
+  {title && <h2 id={id} class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2"><Fragment set:html={title} /></h2>}
+</div>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import OverlapPhotos from '../components/OverlapPhotos.astro';
+import WorksMarquee from '../components/WorksMarquee.astro';
+import Philosophy from '../components/Philosophy.astro';
+import { news } from '../data/site';
+
+const pickup = news[0];
+---
+<BaseLayout current="home">
+  <section aria-label="メインビジュアル" class="wrap">
+    <div aria-hidden="true" class="animate-fade overflow-hidden px-gutter-sp pt-2 font-en text-[44px] leading-[1.05] font-medium tracking-[-0.01em] text-surface sm:text-[64px] lg:whitespace-nowrap lg:pl-14 lg:text-display">
+      Where the Forest Becomes Home.
+    </div>
+
+    <div class="mt-8 lg:mt-10">
+      <HeroCarousel />
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="grid animate-up gap-6 px-gutter-sp pt-10 pb-12 [animation-delay:.6s] sm:px-10 sm:pt-14 sm:pb-16 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10 lg:px-gutter xl:grid-cols-[150px_minmax(0,1fr)_340px]">
+      <span class="label-en lg:pt-3.5">INTRODUCTION</span>
+      <div class="flex flex-col gap-6 sm:gap-7">
+        <h1 class="m-0 font-mincho text-[30px] leading-[1.4] font-medium tracking-body sm:text-[44px] xl:text-h1 xl:whitespace-nowrap">
+          森の恵みで、<br />ずっと暮らす家を。
+        </h1>
+        <p class="m-0 font-serif text-[15px] leading-[1.8] font-medium tracking-lead sm:text-lead">
+          静岡の天竜杉・天竜ヒノキで建てる、注文住宅。
+        </p>
+        <Button href="/contact/">見積り・相談はこちら</Button>
+      </div>
+      <a
+        href={pickup.href}
+        class="group mt-4 flex flex-col gap-3 border-t border-b border-t-ink border-b-line py-6 no-underline lg:col-start-2 lg:mt-2 xl:col-start-auto xl:mt-0"
+      >
+        <span class="flex gap-5 font-en text-[14px] font-semibold tracking-[0.15em]">
+          <span>PICKUP NEWS</span><time class="font-medium text-muted" datetime={pickup.date.replaceAll('.', '-')}>{pickup.date}</time>
+        </span>
+        <span class="flex justify-between gap-4 font-serif text-[15px] leading-[1.7] tracking-body">
+          <span class="link-under">{pickup.title}</span><span class="font-en text-[18px] font-medium" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="relative mx-gutter-sp aspect-[4/3] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/9] lg:mx-gutter lg:aspect-[16/7]">
+      <img src="/images/hero-family.jpg" alt="山並みを望む木の家のダイニングで食事をする家族" class="absolute inset-0 size-full animate-zoom object-cover" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section aria-labelledby="about-title" class="wrap grid gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16 lg:py-section lg:pr-24 lg:pl-16 xl:pl-indent">
+    <div data-reveal class="flex flex-col gap-6 sm:gap-8">
+      <SectionHeading label="ABOUT" title="静岡の木と、暮らす。" id="about-title" />
+      <div class="prose-body flex flex-col gap-6">
+        <p class="m-0">私たちは、静岡の森が育てた木で家を建てる会社です。<br class="br-pc" />柱や梁には、地元の天竜杉・天竜ヒノキを使います。<br class="br-pc" />森の近くで育った木は、住まいになっても、<br class="br-pc" />ゆっくり呼吸を続けます。</p>
+        <p class="m-0">家づくりは、完成して終わりではありません。<br class="br-pc" />10年後も、30年後も、家族の暮らしに寄り添えるように。<br class="br-pc" />設計、施工、アフターメンテナンスまで、<br class="br-pc" />社内のスタッフが一貫して担当します。</p>
+        <p class="m-0">木を守り、暮らしを守る。<br />それが「木守舎」という名前に込めた思いです。</p>
+      </div>
+      <div class="flex items-center gap-5 border-y border-line py-5 font-en text-[22px] font-medium tracking-[0.1em]">
+        <span>Forest</span><span class="text-accent" aria-hidden="true">/</span><span>Craft</span><span class="text-accent" aria-hidden="true">/</span><span>Home</span>
+      </div>
+      <a href="/company/" class="link-under self-start font-serif text-[15px] tracking-body">会社概要を見る →</a>
+    </div>
+    <OverlapPhotos
+      class="xl:w-[525px] xl:max-w-none"
+      back={{ src: '/images/slide-4-carpenter.jpg', alt: '鉋で木材を削る大工の手元', position: '30% 50%' }}
+      front={{ src: '/images/about-meeting-2.jpg', alt: '打ち合わせをするスタッフとご家族の後ろ姿' }}
+    />
+  </section>
+
+  <!-- WORKS -->
+  <section aria-labelledby="works-title" class="flex flex-col gap-10 pb-section-sp lg:gap-12 lg:pb-section">
+    <div data-reveal class="wrap px-gutter-sp sm:px-10 lg:px-16 xl:px-indent">
+      <SectionHeading label="WORKS" title="暮らしのイメージ" id="works-title" class="gap-4! [&>span:nth-child(2)]:mt-4" />
+    </div>
+    <WorksMarquee />
+  </section>
+
+  <Philosophy />
+</BaseLayout>

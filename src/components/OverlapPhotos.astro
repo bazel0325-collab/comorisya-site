@@ -1,0 +1,38 @@
+---
+/**
+ * 重ね写真（3:4 × 2枚）。PC はデザイン通り 300px 幅・2枚目は左225px/上30px・1枚目は上200px。
+ * 比率で配置しているので、スマホでも重なりを保ったまま縮む。
+ */
+interface Photo {
+  src: string;
+  alt: string;
+  position?: string;
+}
+interface Props {
+  back: Photo; // 1枚目（左下）
+  front: Photo; // 2枚目（右上）
+  /** 写真の下地色（読み込み前） */
+  tone?: 'surface' | 'cream';
+  class?: string;
+}
+const { back, front, tone = 'surface', class: className = '' } = Astro.props;
+const bg = tone === 'surface' ? 'bg-surface' : 'bg-cream';
+---
+<div class:list={['relative mx-auto aspect-[525/600] w-full max-w-[525px] lg:mx-0', className]}>
+  <img
+    src={back.src}
+    alt={back.alt}
+    loading="lazy"
+    data-reveal
+    style={`object-position:${back.position ?? '50% 50%'}`}
+    class:list={['absolute top-[33.333%] left-0 aspect-[3/4] w-[57.143%] object-cover', bg]}
+  />
+  <img
+    src={front.src}
+    alt={front.alt}
+    loading="lazy"
+    data-reveal
+    style={`object-position:${front.position ?? '50% 50%'};--reveal-delay:.2s`}
+    class:list={['absolute top-[5%] right-0 aspect-[3/4] w-[57.143%] object-cover', bg]}
+  />
+</div>

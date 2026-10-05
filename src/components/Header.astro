@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { nav, type PageKey } from '../data/site';
+
+interface Props {
+  current: PageKey;
+}
+const { current } = Astro.props;
+---
+<header class="wrap relative z-20 flex items-center justify-between px-gutter-sp py-5 sm:px-10 sm:py-6 lg:px-gutter lg:py-8">
+  <Logo />
+
+  <!-- 中央ナビ（スマホ・タブレットでは隠す） -->
+  <nav aria-label="グローバルナビゲーション" class="hidden rounded-ui bg-surface p-1 lg:flex">
+    {nav.map((item) => {
+      const active = item.key === current;
+      return (
+        <a
+          href={item.href}
+          aria-current={active ? 'page' : undefined}
+          class:list={[
+            'rounded-ui px-6 py-2.5 font-en text-[15px] leading-none font-semibold tracking-nav no-underline transition-colors duration-300',
+            active ? 'bg-ink text-cream hover:text-cream' : 'hover:bg-cream hover:text-ink',
+          ]}
+        >
+          {item.en}
+        </a>
+      );
+    })}
+  </nav>
+
+  <div class="flex items-center gap-4">
+    <a
+      href="/contact/"
+      class="hidden rounded-ui bg-ink px-6 py-[11px] font-serif text-[13px] font-medium tracking-[0.1em] text-cream no-underline transition-colors duration-300 hover:bg-ink-hover hover:text-cream sm:inline-block"
+    >見積り・相談</a>
+    <button
+      type="button"
+      data-menu-open
+      aria-label="メニューを開く"
+      aria-haspopup="dialog"
+      aria-controls="site-menu"
+      aria-expanded="false"
+      class="flex size-12 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-ui border-0 bg-ink sm:size-[38px]"
+    >
+      <span class="h-px w-3.5 bg-cream"></span>
+      <span class="h-px w-3.5 bg-cream"></span>
+      <span class="h-px w-3.5 bg-cream"></span>
+    </button>
+  </div>
+</header>

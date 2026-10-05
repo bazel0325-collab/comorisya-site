@@ -1,0 +1,26 @@
+---
+/** 沿革：PC は横タイムライン（1px 線上に 11px の点・最新年のみ塗り）、スマホ・タブレットは縦 */
+import { history } from '../data/site';
+const lastIndex = history.length - 1;
+---
+<ol class="relative m-0 grid list-none gap-10 p-0 lg:grid-cols-5 lg:gap-0">
+  <span aria-hidden="true" class="absolute top-[72px] right-0 left-0 hidden h-px bg-ink lg:block"></span>
+  <span aria-hidden="true" class="absolute top-2 bottom-2 left-[5px] w-px bg-ink lg:hidden"></span>
+  {history.map((y, i) => (
+    <li
+      data-reveal
+      style={`--reveal-delay:${i * 0.1}s`}
+      class="relative flex flex-col gap-2 pl-10 lg:gap-5 lg:pr-4 lg:pl-8 xl:pr-6 xl:pl-16"
+    >
+      <span class="font-en text-[32px] leading-none font-medium tracking-[0.02em] lg:text-[44px]">{y.year}</span>
+      <span
+        aria-hidden="true"
+        class:list={[
+          'absolute top-2.5 left-0 size-[11px] rounded-full border border-ink lg:relative lg:top-auto lg:left-auto lg:mt-0.5',
+          i === lastIndex ? 'bg-ink' : 'bg-cream',
+        ]}
+      ></span>
+      <p class="m-0 font-serif text-[15px] leading-[1.9] tracking-[0.06em]">{y.text}</p>
+    </li>
+  ))}
+</ol>

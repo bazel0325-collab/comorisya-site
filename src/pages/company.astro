@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HistoryTimeline from '../components/HistoryTimeline.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { company, companyProfile } from '../data/site';
+---
+<BaseLayout
+  current="company"
+  title="会社概要"
+  description="木守舎の会社概要。代表メッセージ、会社情報、沿革、アクセスをご案内します。"
+>
+  <section aria-label="ページ見出し" class="wrap">
+    <PageTitle display="Guarding Wood, Guarding Life." label="COMPANY" title="会社概要" />
+    <div class="relative mx-gutter-sp aspect-[4/3] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/8] lg:mx-gutter lg:aspect-[16/6]">
+      <img src="/images/company-hero.jpg" alt="山あいに建つ木造の事務所と、その前に立つ代表" class="absolute inset-0 size-full animate-zoom object-cover object-[50%_40%]" />
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section id="message" aria-labelledby="message-title" class="wrap grid gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16 lg:py-section lg:pr-24 lg:pl-16 xl:pl-indent">
+    <div data-reveal class="flex flex-col gap-6 sm:gap-8">
+      <SectionHeading label="MESSAGE" sub="代表メッセージ" title="木を守り、暮らしを守る。" id="message-title" />
+      <div class="prose-body flex flex-col gap-6">
+        <p class="m-0">木守舎は、「木を守り、暮らしを守る」という<br class="br-pc" />思いから生まれました。</p>
+        <p class="m-0">森で育った木が、家になり、家族の時間を支える。<br class="br-pc" />その長い時間に責任を持てる会社でありたいと<br class="br-pc" />考えています。</p>
+        <p class="m-0">これからも、地元の木と、地元の暮らしを大切に、<br class="br-pc" />一棟ずつ誠実に家づくりを続けます。</p>
+      </div>
+      <span class="self-start border-t border-line pt-5 font-mincho text-[16px] font-medium tracking-[0.12em]">代表取締役　○○　○○（ダミー）</span>
+    </div>
+    <div class="flex justify-center lg:justify-end lg:pt-10">
+      <img data-reveal src="/images/company-ceo.jpg" alt="図面を手に、木の家の室内から庭を眺める代表の後ろ姿" loading="lazy" class="aspect-[3/4] w-full max-w-[440px] bg-surface object-cover" />
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" aria-labelledby="profile-title" class="bg-surface">
+    <div class="wrap grid gap-10 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-16 lg:p-16 lg:py-section xl:grid-cols-[300px_minmax(0,1fr)] xl:p-indent">
+      <div data-reveal>
+        <SectionHeading label="PROFILE" title="会社情報" id="profile-title" />
+      </div>
+      <dl data-reveal class="m-0 grid border-t border-ink sm:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[180px_minmax(0,1fr)]">
+        {companyProfile.map((r) => (
+          <>
+            <dt class="pt-5 font-mincho text-[15px] leading-[1.8] font-medium tracking-[0.1em] sm:border-b sm:border-line sm:py-[22px]">{r.k}</dt>
+            <dd class="m-0 border-b border-line pb-5 font-serif text-[15px] leading-[1.8] tracking-[0.06em] sm:py-[22px]">{r.v}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" aria-labelledby="history-title" class="wrap flex flex-col gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:gap-[72px] lg:px-gutter lg:py-section">
+    <div data-reveal class="lg:px-16">
+      <SectionHeading label="HISTORY" title="沿革" id="history-title" />
+    </div>
+    <HistoryTimeline />
+    <span class="font-serif text-caption tracking-[0.06em] text-muted lg:px-16">※沿革はすべてダミーです。</span>
+  </section>
+
+  <!-- ACCESS -->
+  <section id="access" aria-labelledby="access-title" class="wrap grid gap-10 px-gutter-sp pb-section-sp sm:px-10 sm:pb-24 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-stretch lg:gap-16 lg:px-gutter lg:pb-section xl:grid-cols-[420px_minmax(0,1fr)]">
+    <div data-reveal class="flex flex-col gap-6 sm:gap-8 lg:pl-16">
+      <SectionHeading label="ACCESS" title="アクセス" id="access-title" />
+      <p class="prose-body m-0">{company.zip}<br />{company.address}</p>
+      <p class="m-0 border-t border-line pt-5 font-serif text-[14px] leading-[2] tracking-[0.06em]">お車でお越しの方は、敷地内の駐車場をご利用ください。（ダミー）</p>
+    </div>
+    <!--
+      地図の表示枠（住所がダミーのため枠のみ）。
+      実際の案件では Google マップの「地図を埋め込む」で取得した iframe に差し替える：
+      <iframe src="https://www.google.com/maps/embed?pb=..." class="absolute inset-0 size-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="木守舎までの地図"></iframe>
+    -->
+    <div role="img" aria-label="地図の表示枠" class="relative grid min-h-[300px] place-items-center bg-surface sm:min-h-[420px]">
+      <span aria-hidden="true" class="absolute inset-4 border border-line"></span>
+      <span class="font-en text-[12px] font-semibold tracking-[0.4em]">MAP</span>
+    </div>
+  </section>
+
+  <ContactBand />
+</BaseLayout>

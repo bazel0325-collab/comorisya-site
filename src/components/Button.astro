@@ -1,0 +1,28 @@
+---
+/** 主ボタン（墨色・ラベル左寄せ＋右に「→」） */
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  /** design 上の左右の間隔（ラベルと矢印の間） */
+  gap?: 'sm' | 'md' | 'lg';
+  block?: boolean;
+  class?: string;
+}
+const { href, type = 'button', gap = 'md', block = false, class: className = '' } = Astro.props;
+const cls = [
+  'inline-flex items-center rounded-ui bg-ink text-cream font-serif text-[15px] font-medium tracking-nav no-underline',
+  'min-h-12 px-10 py-4 transition-colors duration-300 hover:bg-ink-hover hover:text-cream cursor-pointer border-0',
+  { 'gap-8': gap === 'sm', 'gap-12': gap === 'md', 'gap-16': gap === 'lg' },
+  block ? 'w-full justify-between' : 'self-start max-sm:w-full max-sm:justify-between',
+  className,
+];
+---
+{href ? (
+  <a href={href} class:list={cls}>
+    <slot /><span class="font-en text-[16px] font-medium" aria-hidden="true">→</span>
+  </a>
+) : (
+  <button type={type} class:list={cls}>
+    <slot /><span class="font-en text-[16px] font-medium" aria-hidden="true">→</span>
+  </button>
+)}

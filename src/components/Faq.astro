@@ -1,0 +1,58 @@
+---
+/** よくある質問：アコーディオン（初期は Q1 が開く・1つだけ開く・高さ 0.4s で変化） */
+import { faqs } from '../data/site';
+---
+<div data-faq class="border-t border-ink">
+  {faqs.map((f, i) => (
+    <div class="group border-b border-line" data-faq-item data-open={i === 0 ? '' : undefined}>
+      <h3 class="m-0">
+        <button
+          type="button"
+          id={`faq-q-${i}`}
+          aria-controls={`faq-a-${i}`}
+          aria-expanded={i === 0 ? 'true' : 'false'}
+          class="grid w-full cursor-pointer grid-cols-[40px_minmax(0,1fr)_24px] items-baseline gap-3 border-0 bg-transparent px-1 py-6 text-left text-ink transition-colors duration-300 hover:bg-surface sm:grid-cols-[56px_minmax(0,1fr)_32px] sm:gap-4 sm:py-7"
+        >
+          <span class="font-en text-[18px] leading-none font-medium sm:text-[20px]">{f.no}</span>
+          <span class="font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.06em] sm:text-[18px]">{f.q}</span>
+          <span aria-hidden="true" class="text-right font-en text-[24px] leading-none font-medium">
+            <span class="group-data-[open]:hidden">+</span><span class="hidden group-data-[open]:inline">−</span>
+          </span>
+        </button>
+      </h3>
+      <div
+        id={`faq-a-${i}`}
+        role="region"
+        aria-labelledby={`faq-q-${i}`}
+        class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-400 ease-wood group-data-[open]:grid-rows-[1fr] [html:not(.js)_&]:grid-rows-[1fr]"
+      >
+        <div class="overflow-hidden">
+          <p class="m-0 pr-4 pb-8 pl-[56px] font-serif text-[15px] leading-[2.1] tracking-[0.06em] sm:pr-12 sm:pl-[76px]">{f.a}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector('[data-faq]');
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-faq-item]'));
+    const setOpen = (item: HTMLElement, open: boolean) => {
+      const btn = item.querySelector('button')!;
+      const panel = item.querySelector<HTMLElement>('[role="region"]')!;
+      if (open) item.dataset.open = '';
+      else delete item.dataset.open;
+      btn.setAttribute('aria-expanded', String(open));
+      // 閉じた回答はキーボード操作の対象から外す
+      panel.inert = !open;
+    };
+    items.forEach((item) => {
+      setOpen(item, item.dataset.open !== undefined);
+      item.querySelector('button')!.addEventListener('click', () => {
+        const willOpen = item.dataset.open === undefined;
+        items.forEach((other) => setOpen(other, other === item ? willOpen : false));
+      });
+    });
+  }
+</script>
