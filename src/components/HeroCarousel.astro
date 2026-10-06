@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   role="region"
   aria-roledescription="カルーセル"
   aria-label="施工イメージ"
-  class="relative aspect-[4/5] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/10] lg:mx-gutter lg:aspect-auto lg:h-[520px]"
+  class="relative mx-gutter-sp aspect-[4/5] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/10] lg:mx-gutter lg:aspect-auto lg:h-[520px]"
 >
   {heroSlides.map((s, i) => (
     <div
@@ -32,7 +32,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       />
     </div>
   ))}
-  <div class="absolute right-5 bottom-4 z-10 flex items-center gap-4 rounded-ui bg-glass px-3.5 py-2 text-cream backdrop-blur-[8px] sm:right-6 sm:bottom-5">
+  <div class="absolute right-3 bottom-3 z-10 flex items-center gap-4 rounded-ui bg-glass px-3.5 py-2 text-cream backdrop-blur-[8px] sm:right-6 sm:bottom-5">
     <span class="font-en text-[13px] font-medium tracking-[0.15em]" aria-live="polite">
       <span data-slide-no>01</span> / {pad(heroSlides.length)}
     </span>
