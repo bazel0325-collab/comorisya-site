@@ -98,18 +98,47 @@ function initMobileCta() {
 /* ---------- 別ページから移動してきたときは先頭から表示する ----------
  * プレビュー環境など、サイトが枠（iframe）の中に表示される場合に
  * 外側のスクロール位置が残り、移動先のページが途中から表示されるのを防ぐ。
- * ページ内リンク（#付き）・戻る／進む・再読み込みのときは位置を変えない。
+ * サイト内リンクを押したときに印を残し、移動先で読み込み後にも先頭へ戻す。
+ * ページ内リンク（#付き）・ブラウザの戻る／進むでは位置を変えない。
  */
-function scrollToTopOnNavigate() {
-  if (location.hash) return;
-  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  if (nav && nav.type !== 'navigate') return;
-  window.scrollTo(0, 0);
-  if (window.self !== window.top) {
-    document.body.scrollIntoView({ block: 'start' });
-  }
+const TOP_FLAG = 'kz-scroll-top';
+
+function markInternalNavigation() {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || a.target === '_blank' || a.origin !== location.origin || a.hash) return;
+    try {
+      sessionStorage.setItem(TOP_FLAG, '1');
+    } catch {
+      /* 保存できない環境では何もしない */
+    }
+  });
 }
 
+function scrollToTopOnNavigate() {
+  let flagged = false;
+  try {
+    flagged = sessionStorage.getItem(TOP_FLAG) === '1';
+    sessionStorage.removeItem(TOP_FLAG);
+  } catch {
+    /* 保存できない環境では読み込みの種類だけで判断する */
+  }
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (location.hash || (!flagged && nav?.type === 'back_forward')) return;
+
+  const toTop = () => {
+    window.scrollTo(0, 0);
+    if (window.self !== window.top) document.body.scrollIntoView({ block: 'start' });
+  };
+  toTop();
+  // 枠の高さが画像の読み込み後に変わる環境があるため、読み込み完了後にも戻す
+  window.addEventListener('load', () => {
+    toTop();
+    window.setTimeout(toTop, 300);
+  }, { once: true });
+}
+
+markInternalNavigation();
 scrollToTopOnNavigate();
 initMenu();
 initReveal();
