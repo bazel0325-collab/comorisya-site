@@ -1,0 +1,120 @@
+# CLAUDE.md
+
+木守舎（KOMORISHA）コーポレートサイトの作業ルール。Claude はこのリポジトリで作業する前に必ず読むこと。
+
+## このサイトについて
+
+- 静岡の注文住宅会社「木守舎」（**架空**）のコーポレートサイト。HOME / SERVICE / COMPANY / CONTACT の4ページ。
+- 目的は**営業用のお手本**。工務店・建築会社に見せる提案書への添付や、Instagram の参考投稿に使う。公開を前提にしていない（`noindex` を入れている）。
+- 営業先ごとに、社名・ロゴ・コピー・配色・写真・強み3本柱・会社情報・代表メッセージ・沿革・対応エリアを差し替えて使う想定。差し替えやすさを崩さないこと。
+- 社名・住所・電話・数値・人物はすべてダミー。実在の会社や性能（断熱等級・耐震等級・保証年数など）を示す表現は書かない。必要なら「（例）」「（ダミー）」と明記する。
+
+## 仕様書（docs/design_handoff/）と優先順位
+
+| ファイル | 役割 |
+|---|---|
+| `design/*.dc.html` | 見た目と動きの正（PC 幅 1280px で作成）。ブラウザでは開けない（プレビュー用ランタイムを除いている）。インラインスタイルと末尾の `class Component` を読んで参照する |
+| `CONTENTS.md` | 文言の正 |
+| `DESIGN.md` | 見た目の仕様（色・書体・余白・コンポーネント・モーション・レスポンシブ・アクセシビリティ） |
+| `README.md` | 上記の要約とデザイントークン |
+
+- **design/*.dc.html と CONTENTS.md・DESIGN.md が食い違う場合は design 側を優先する**（ユーザーと調整済み）。
+  - 例: HOME に「家づくりの流れ」「会社概要の抜粋」「誘導帯」は置かない／ヘッダーは固定しない／PHILOSOPHY の背景は写真のぼかしではなくグラデーションのぼかし。
+- design にもない要素（1024〜1279px の見せ方、スマホのレイアウトなど）は DESIGN.md に沿って作る。仕様にない要素を足すときは、事前にユーザーに確認するか、デザインシステムに沿って作ったうえで「推定」と伝える。
+
+## コマンド
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # dist/ に静的ファイルを出力
+npm run preview
+npm run check    # astro check（型チェック）
+```
+
+変更後は最低でも `npm run build` と `npm run check` を通す。見た目を変えたら 375 / 768 / 1024 / 1280px で表示を確認し、横スクロールが出ないこと（`scrollWidth` が画面幅と一致すること）を確かめる。
+
+## 技術構成
+
+- Astro（静的サイト）＋ Tailwind CSS v4（`@tailwindcss/vite`）。UI ライブラリや JS フレームワークは使わない。動きは素の TypeScript（Astro の `<script>`）で書く。
+- Tailwind v4 のため `tailwind.config.js` は無い。**デザイントークンは `src/styles/global.css` の `@theme` に登録**し、コンポーネントでは Tailwind のクラスとして使う。
+
+```
+src/
+  styles/global.css        デザイントークン（@theme）・共通ユーティリティ
+  data/site.ts             文言・会社情報（差し替えはここに集約）
+  layouts/BaseLayout.astro head・ヘッダー・全画面メニュー・フッター・スマホ固定ボタン
+  components/              共通: Header / MenuOverlay / ContactBand / Footer / MobileCta
+                           部品: Logo / Button / SectionHeading / PageTitle / OverlapPhotos
+                           ページ専用: HeroCarousel / WorksMarquee / Philosophy（HOME）
+                                       FlowSteps / Faq（SERVICE）/ HistoryTimeline（COMPANY）/ ContactForm（CONTACT）
+  scripts/common.ts        メニュー開閉・スクロール表示・スマホ固定ボタン
+  pages/                   index / service / company / contact
+public/images/             写真（AI 生成・差し替え前提）
+```
+
+## コーディングのルール
+
+- **文言・会社情報は `src/data/site.ts` に置く**。ページに直接書くのは、改行位置を細かく指定する本文だけにする。
+- **色・フォントをハードコードしない**。下のトークンのクラスを使う。新しい値が必要ならまず `@theme` に足す。
+- 共通部品（ヘッダー・メニュー・誘導帯・フッター・主ボタン・セクション見出し）は既存のコンポーネントを使い、ページごとに作り直さない。
+- 既存の書き方に合わせる：コメントは日本語で短く、クラスは Tailwind の任意値（`text-[15px]` など）も許容。
+
+### デザイントークン（クラス名）
+
+| 役割 | クラス | 値 | 注意 |
+|---|---|---|---|
+| Background | `bg-cream` / `text-cream` | `#F6F2EA` | 写真上の文字にも使う |
+| Surface | `bg-surface` | `#E9DFCC` | セクション切り替え・カード |
+| Primary Dark | `bg-dark` | `#7A5F40` | フッター |
+| Text Main | `text-ink` / `bg-ink` | `#2B2926` | 主ボタン。hover は `ink-hover`（`#45413c`） |
+| Text Muted | `text-muted` | `#6B6760` | **Surface の上では使わない**（コントラスト不足） |
+| Accent | `bg-accent` / `border-accent` / `decoration-accent` | `#B08D62` | **線・下線・装飾のみ。文字色に使わない**。面積は1画面の5%以下 |
+| Border | `border-line` | `#D6CBB5` | |
+| Error | `text-error` / `border-error` | `#A5503A` | フォームのエラーのみ |
+| Overlay / Glass | `bg-overlay` / `bg-glass` | `rgba(30,24,18,.35)` / `rgba(60,50,40,.55)` | Glass は `backdrop-blur-[8px]` と組み合わせる |
+| 日本語見出し | `font-mincho` | Shippori Mincho 500/600 | |
+| 本文 | `font-serif` | Noto Serif JP 400/500 | |
+| 英語見出し・ラベル・数字 | `font-en` | Cormorant Garamond 500/600 | |
+| 余白 | `p-section` / `p-gutter` / `pl-indent` | 128 / 64 / 128px | スマホは `*-section-sp`（72px）・`*-gutter-sp`（20px） |
+| 角丸 | `rounded-ui` | 2px | ボタン・ナビのみ |
+| イージング | `ease-wood` | `cubic-bezier(0.22,0.61,0.36,1)` | |
+
+共通ユーティリティ: `wrap`（最大幅 1280px・中央寄せ）、`accent-line`（120×3px）、`label-en`（英語ラベル 15px ls .2em）、`prose-body`（本文 16px/2.2 ls .08em、スマホ 15px）、`link-under`（Accent の下線）、`br-pc`（1280px 以上でだけ効く改行）。
+
+### デザインの決まりごと
+
+- **純白（#FFF）・純黒（#000）は使わない**。写真は角丸・影・枠なし。
+- 強弱は太字ではなくサイズ差と余白でつける。英語の小さい文字はウェイト 500 以上。
+- 日本語は1行20〜30文字で、意味の切れ目で改行する（PC 用の改行は `<br class="br-pc" />`）。
+- 余白は迷ったら広く取る。装飾は足さず、細い線・写真・余白で見せる。
+- 原色・ネオン・強いグラデーション、「今だけ！」のようなセール表現は使わない。
+- 写真の上に文字を置くときは必ず暗幕かグラデーションを重ねる。
+
+### レスポンシブ（DESIGN.md §6）
+
+- ブレイクポイント: スマホ 〜639px／タブレット `sm`（640〜1023px）／PC `lg`（1024px〜）。design の 1280px の数値は `xl` で再現する。
+- モバイルファーストで書く。スマホでは中央ナビを隠しハンバーガーだけ残す、文章→写真の縦並び（重ね写真の重なりは残す）、3つの円・流れ図・沿革は縦並び、セクション余白は 72px。
+- タップできる要素は高さ 48px 以上、電話番号は `tel:` リンクにする。
+- スマホでは画面下に「お問い合わせ」固定ボタン（スクロール開始後に表示、フッター付近で非表示、CONTACT ページでは出さない）。
+
+### 動き
+
+- ゆっくり・小さく・なめらかに。同時に動く要素は画面内で3つまで。
+- スクロールで現れる要素は `data-reveal`（下から16px・0.8s・一度だけ）。順番にずらすときは `style="--reveal-delay:.15s"`。
+- `prefers-reduced-motion` では自動で動くもの（カルーセル・写真帯）を止め、アニメーションを無効にする。新しい動きを足すときも必ず対応する。
+
+### アクセシビリティ
+
+- 文字と背景のコントラストは 4.5:1 以上。
+- 画像には必ず `alt`。装飾だけの要素は `aria-hidden="true"`。
+- フォーカスリングを消さない（`:focus-visible` を `global.css` で定義済み）。メニュー・FAQ・フォームはキーボードで操作できる状態を保つ。
+
+## やってはいけないこと／確認が必要なこと
+
+- **お問い合わせフォームに実際の送信機能を付けない**（入力チェックと完了画面のみ）。付ける場合は送信先（Formspree などの外部サービス、メール、自前サーバー）をユーザーに確認してから。
+- プライバシーポリシー・お知らせ一覧・Instagram のリンク先は `#` のまま（ページが無い）。ページを足す場合はユーザーに確認する。
+- アクセスの地図は表示枠のみ。Google マップの埋め込みは、実在の住所に差し替えるときに行う（`src/pages/company.astro` のコメント参照）。
+- 公開するときは `BaseLayout.astro` の `<meta name="robots" content="noindex, nofollow">` を外す。
+- サイト内に「SAMPLE」表記を入れるかは未定。勝手に入れない。
+- 社名「木守舎」は実在の会社と重なる可能性があるため、実案件で使う前に重複確認が必要。
