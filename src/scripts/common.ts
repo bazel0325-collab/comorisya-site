@@ -95,6 +95,22 @@ function initMobileCta() {
   update();
 }
 
+/* ---------- 別ページから移動してきたときは先頭から表示する ----------
+ * プレビュー環境など、サイトが枠（iframe）の中に表示される場合に
+ * 外側のスクロール位置が残り、移動先のページが途中から表示されるのを防ぐ。
+ * ページ内リンク（#付き）・戻る／進む・再読み込みのときは位置を変えない。
+ */
+function scrollToTopOnNavigate() {
+  if (location.hash) return;
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (nav && nav.type !== 'navigate') return;
+  window.scrollTo(0, 0);
+  if (window.self !== window.top) {
+    document.body.scrollIntoView({ block: 'start' });
+  }
+}
+
+scrollToTopOnNavigate();
 initMenu();
 initReveal();
 initMobileCta();
