@@ -21,7 +21,7 @@ const label = (en: string) => en.charAt(0) + en.slice(1).toLowerCase();
       type="button"
       data-menu-close
       aria-label="メニューを閉じる"
-      class="size-12 cursor-pointer rounded-ui border-0 bg-ink font-en text-[26px] leading-none font-medium text-cream sm:size-[38px] sm:text-[20px]"
+      class="size-12 cursor-pointer rounded-ui border-0 bg-ink font-en text-[26px] leading-none font-medium text-cream lg:size-[38px] lg:text-[20px]"
     >×</button>
   </div>
   <div class="grid flex-1 content-center gap-12 py-10 lg:grid-cols-2 lg:items-center lg:px-8">
@@ -30,7 +30,7 @@ const label = (en: string) => en.charAt(0) + en.slice(1).toLowerCase();
         <a
           href={item.href}
           aria-current={item.key === current ? 'page' : undefined}
-          class="flex items-baseline gap-5 no-underline"
+          class="flex min-h-12 items-baseline gap-5 no-underline"
         >
           <span class="font-en text-[40px] leading-none font-medium sm:text-[56px]">{label(item.en)}</span>
           {item.key !== 'home' && <span class="font-serif text-[14px] tracking-[0.1em]">{item.ja}</span>}
@@ -39,9 +39,9 @@ const label = (en: string) => en.charAt(0) + en.slice(1).toLowerCase();
     </nav>
     <div class="flex flex-col gap-4 border-t border-line pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-14">
       <span class="font-en text-[13px] font-semibold tracking-label">TEL</span>
-      <a href={company.telHref} class="font-en text-[36px] font-medium tracking-[0.06em] no-underline">{company.tel}</a>
+      <a href={company.telHref} class="tap self-start font-en text-[36px] font-medium tracking-[0.06em] no-underline">{company.tel}</a>
       <span class="font-serif text-[14px] leading-[1.7] tracking-body">受付 {company.hours}</span>
-      <a href={company.privacyPolicy} class="link-under mt-6 self-start font-serif text-[14px] tracking-body">プライバシーポリシー</a>
+      <a href={company.privacyPolicy} class="link-under tap mt-6 self-start font-serif text-[14px] tracking-body">プライバシーポリシー</a>
     </div>
   </div>
 </div>

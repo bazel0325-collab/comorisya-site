@@ -117,6 +117,25 @@
   }
 }
 
+/* タッチ端末（〜1023px）でタップ領域を高さ 48px 以上にする（DESIGN.md §6） */
+@utility tap {
+  @media (width < 64rem) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+}
+
+/* 文中のリンクなど、見た目を変えずにタップ領域だけ上下に広げる */
+@utility tap-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -14px -4px;
+  }
+}
+
 /* アクセント色の下線リンク */
 @utility link-under {
   text-decoration-line: underline;

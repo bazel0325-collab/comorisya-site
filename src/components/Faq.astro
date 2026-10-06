@@ -11,7 +11,7 @@ import { faqs } from '../data/site';
           id={`faq-q-${i}`}
           aria-controls={`faq-a-${i}`}
           aria-expanded={i === 0 ? 'true' : 'false'}
-          class="grid w-full cursor-pointer grid-cols-[40px_minmax(0,1fr)_24px] items-baseline gap-3 border-0 bg-transparent px-1 py-6 text-left text-ink transition-colors duration-300 hover:bg-surface sm:grid-cols-[56px_minmax(0,1fr)_32px] sm:gap-4 sm:py-7"
+          class="grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_20px] items-baseline gap-2.5 border-0 bg-transparent px-1 py-6 text-left text-ink transition-colors duration-300 hover:bg-surface sm:grid-cols-[56px_minmax(0,1fr)_32px] sm:gap-4 sm:py-7"
         >
           <span class="font-en text-[18px] leading-none font-medium sm:text-[20px]">{f.no}</span>
           <span class="font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.06em] sm:text-[18px]">{f.q}</span>
@@ -27,7 +27,7 @@ import { faqs } from '../data/site';
         class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-400 ease-wood group-data-[open]:grid-rows-[1fr] [html:not(.js)_&]:grid-rows-[1fr]"
       >
         <div class="overflow-hidden">
-          <p class="m-0 pr-4 pb-8 pl-[56px] font-serif text-[15px] leading-[2.1] tracking-[0.06em] sm:pr-12 sm:pl-[76px]">{f.a}</p>
+          <p class="m-0 pr-2 pb-8 pl-[46px] font-serif text-[15px] leading-[2.1] tracking-[0.06em] sm:pr-12 sm:pl-[76px]">{f.a}</p>
         </div>
       </div>
     </div>

@@ -24,7 +24,7 @@ const pickup = news[0];
     <div class="grid animate-up gap-6 px-gutter-sp pt-10 pb-12 [animation-delay:.6s] sm:px-10 sm:pt-14 sm:pb-16 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10 lg:px-gutter xl:grid-cols-[150px_minmax(0,1fr)_340px]">
       <span class="label-en lg:pt-3.5">INTRODUCTION</span>
       <div class="flex flex-col gap-6 sm:gap-7">
-        <h1 class="m-0 font-mincho text-[30px] leading-[1.4] font-medium tracking-body sm:text-[44px] xl:text-h1 xl:whitespace-nowrap">
+        <h1 class="m-0 font-mincho text-[clamp(24px,8vw,30px)] leading-[1.4] font-medium tracking-body whitespace-nowrap sm:text-[44px] xl:text-h1">
           森の恵みで、<br />ずっと暮らす家を。
         </h1>
         <p class="m-0 font-serif text-[15px] leading-[1.8] font-medium tracking-lead sm:text-lead">
@@ -52,7 +52,7 @@ const pickup = news[0];
 
   <!-- ABOUT -->
   <section aria-labelledby="about-title" class="wrap grid gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16 lg:py-section lg:pr-24 lg:pl-16 xl:pl-indent">
-    <div data-reveal class="flex flex-col gap-6 sm:gap-8">
+    <div data-reveal class="flex flex-col gap-6 sm:gap-8 max-lg:max-w-[600px]">
       <SectionHeading label="ABOUT" title="静岡の木と、暮らす。" id="about-title" />
       <div class="prose-body flex flex-col gap-6">
         <p class="m-0">私たちは、静岡の森が育てた木で家を建てる会社です。<br class="br-pc" />柱や梁には、地元の天竜杉・天竜ヒノキを使います。<br class="br-pc" />森の近くで育った木は、住まいになっても、<br class="br-pc" />ゆっくり呼吸を続けます。</p>
@@ -62,7 +62,7 @@ const pickup = news[0];
       <div class="flex items-center gap-5 border-y border-line py-5 font-en text-[22px] font-medium tracking-[0.1em]">
         <span>Forest</span><span class="text-accent" aria-hidden="true">/</span><span>Craft</span><span class="text-accent" aria-hidden="true">/</span><span>Home</span>
       </div>
-      <a href="/company/" class="link-under self-start font-serif text-[15px] tracking-body">会社概要を見る →</a>
+      <a href="/company/" class="link-under tap self-start font-serif text-[15px] tracking-body">会社概要を見る →</a>
     </div>
     <OverlapPhotos
       class="xl:w-[525px] xl:max-w-none"

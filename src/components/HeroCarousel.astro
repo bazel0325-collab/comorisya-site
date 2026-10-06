@@ -42,7 +42,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           data-slide-dot={i}
           aria-label={`スライド${i + 1}を表示`}
           aria-current={i === 0 ? 'true' : undefined}
-          class="group relative flex h-6 cursor-pointer items-center border-0 bg-transparent p-0"
+          class="group relative flex h-6 cursor-pointer items-center border-0 bg-transparent p-0 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-['']"
         >
           <span
             class:list={[
