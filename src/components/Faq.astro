@@ -1,5 +1,6 @@
 ---
 /** よくある質問：アコーディオン（初期は Q1 が開く・1つだけ開く・高さ 0.4s で変化） */
+import Phrase from './Phrase.astro';
 import { faqs } from '../data/site';
 ---
 <div data-faq class="border-t border-ink">
@@ -14,7 +15,7 @@ import { faqs } from '../data/site';
           class="grid w-full cursor-pointer grid-cols-[32px_minmax(0,1fr)_20px] items-baseline gap-2.5 border-0 bg-transparent px-1 py-6 text-left text-ink transition-colors duration-300 hover:bg-surface sm:grid-cols-[56px_minmax(0,1fr)_32px] sm:gap-4 sm:py-7"
         >
           <span class="font-en text-[18px] leading-none font-medium sm:text-[20px]">{f.no}</span>
-          <span class="font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.06em] sm:text-[18px]">{f.q}</span>
+          <span class="font-mincho text-[16px] leading-[1.7] font-medium tracking-[0.06em] sm:text-[18px]"><Phrase text={f.q} /></span>
           <span aria-hidden="true" class="text-right font-en text-[24px] leading-none font-medium">
             <span class="group-data-[open]:hidden">+</span><span class="hidden group-data-[open]:inline">−</span>
           </span>

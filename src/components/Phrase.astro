@@ -1,0 +1,12 @@
+---
+/**
+ * 日本語の見出しを「意味のまとまり」ごとに改行させる。
+ * 文中の「｜」で区切った部分は途中で改行しない（画面が狭いときだけ、区切り位置で改行される）。
+ * 例: '静岡の森の木を、｜住まいに。'
+ */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('｜');
+---
+{parts.length === 1 ? parts[0] : parts.map((p) => <span class="inline-block">{p}</span>)}

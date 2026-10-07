@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import Phrase from '../components/Phrase.astro';
 import OverlapPhotos from '../components/OverlapPhotos.astro';
 import FlowSteps from '../components/FlowSteps.astro';
 import Faq from '../components/Faq.astro';
@@ -39,7 +40,7 @@ import { serviceToc, woodUses } from '../data/site';
   <!-- 01 注文住宅 -->
   <section id="custom" aria-labelledby="custom-title" class="wrap grid scroll-mt-6 gap-12 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-16 lg:py-section lg:pr-24 lg:pl-16 xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-24 xl:pl-indent">
     <div data-reveal class="flex flex-col gap-6 sm:gap-8 max-lg:max-w-[600px]">
-      <SectionHeading no="01" label="CUSTOM HOME" sub="注文住宅" title="暮らしから考える、自由設計" id="custom-title" />
+      <SectionHeading no="01" label="CUSTOM HOME" sub="注文住宅" title="暮らしから考える、｜自由設計" id="custom-title" />
       <div class="prose-body flex flex-col gap-6">
         <p class="m-0">家は、毎日を過ごす場所です。<br class="br-pc" />だからこそ、間取りや素材は、<br class="br-pc" />ご家族の暮らし方から考えます。</p>
         <p class="m-0">朝の過ごし方、休日の過ごし方、これからの家族の形。<br class="br-pc" />ゆっくりお話を伺いながら、<br class="br-pc" />一つひとつ形にしていきます。</p>
@@ -53,7 +54,7 @@ import { serviceToc, woodUses } from '../data/site';
     <div class="wrap flex flex-col gap-16 px-gutter-sp py-section-sp sm:px-10 sm:py-24 lg:gap-24 lg:py-section lg:pr-24 lg:pl-16 xl:pl-indent">
       <div class="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
         <div data-reveal class="flex flex-col gap-6 sm:gap-8 max-lg:max-w-[600px]">
-          <SectionHeading no="02" label="TENRYU WOOD" sub="天竜杉・天竜ヒノキへのこだわり" title="静岡の森の木を、住まいに。" id="wood-title" />
+          <SectionHeading no="02" label="TENRYU WOOD" sub="天竜杉・天竜ヒノキへのこだわり" title="静岡の森の木を、｜住まいに。" id="wood-title" />
           <div class="prose-body flex flex-col gap-6">
             <p class="m-0">天竜は、静岡県西部に広がる、<br class="br-pc" />古くから林業が営まれてきた地域です。<br class="br-pc" />木守舎は、この地域の天竜杉・天竜ヒノキを中心に、<br class="br-pc" />地元の木を家づくりに取り入れています。</p>
             <p class="m-0">木は、触れたときのやわらかさや、香り、<br class="br-pc" />色の移ろいを楽しめる素材です。<br class="br-pc" />暮らしの中で、少しずつ表情が変わっていく様子も、<br class="br-pc" />家の味わいになります。</p>
@@ -95,7 +96,7 @@ import { serviceToc, woodUses } from '../data/site';
         <span class="accent-line" aria-hidden="true"></span>
         <span class="label-en flex gap-4"><span>04</span><span>AFTER MAINTENANCE</span></span>
         <span class="font-serif text-[15px] font-medium tracking-[0.1em]">アフターメンテナンス</span>
-        <h2 id="after-title" class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2">建てたあとも、ずっと。</h2>
+        <h2 id="after-title" class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2"><Phrase text="建てたあとも、｜ずっと。" /></h2>
         <div class="prose-body flex flex-col gap-5">
           <p class="m-0">お引き渡しのあとも、定期的にお伺いして、<br class="max-sm:hidden" />住まいの状態を確認します。</p>
           <p class="m-0">家のことで困ったときは、いつでもご連絡ください。</p>
