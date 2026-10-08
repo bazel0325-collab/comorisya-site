@@ -14,7 +14,10 @@ npm run dev      # 開発サーバー http://localhost:4321
 npm run build    # dist/ に静的ファイルを出力
 npm run preview  # ビルド結果の確認
 npm run check    # 型チェック
+npm run build:preview  # comorisya-preview/ にダブルクリックで開ける版を作る
 ```
+
+**サイトをすぐ見たいとき**：GitHub から ZIP をダウンロードし、`comorisya-preview/index.html` をダブルクリックするとブラウザで開けます（フォント読み込みのためインターネット接続が必要）。
 
 ## 構成
 

@@ -34,9 +34,10 @@ npm run dev      # http://localhost:4321
 npm run build    # dist/ に静的ファイルを出力
 npm run preview
 npm run check    # astro check（型チェック）
+npm run build:preview  # comorisya-preview/ にダブルクリックで開ける版を作る
 ```
 
-変更後は最低でも `npm run build` と `npm run check` を通す。見た目を変えたら 375 / 768 / 1024 / 1280px で表示を確認し、横スクロールが出ないこと（`scrollWidth` が画面幅と一致すること）を確かめる。
+変更後は最低でも `npm run build` と `npm run check` を通す。サイトの見た目・文言・動きを変えたら `npm run build:preview` も実行し、`comorisya-preview/` を一緒にコミットする（ユーザーは GitHub の ZIP からこのフォルダの `index.html` を開いて確認する）。`comorisya-preview/` は自動生成なので直接編集しない。見た目を変えたら 375 / 768 / 1024 / 1280px で表示を確認し、横スクロールが出ないこと（`scrollWidth` が画面幅と一致すること）を確かめる。
 
 ## 技術構成
 
