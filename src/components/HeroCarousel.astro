@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   role="region"
   aria-roledescription="カルーセル"
   aria-label="施工イメージ"
-  class="relative mx-gutter-sp aspect-[4/5] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/10] lg:mx-gutter lg:aspect-auto lg:h-[520px]"
+  class="relative mx-gutter-sp aspect-[4/5] overflow-hidden bg-surface sm:mx-10 sm:aspect-[4/3] lg:mx-gutter lg:aspect-auto lg:h-[clamp(560px,calc(100svh-200px),780px)]"
 >
   {heroSlides.map((s, i) => (
     <div

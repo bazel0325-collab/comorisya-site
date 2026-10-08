@@ -1,0 +1,44 @@
+---
+/**
+ * ページ上部の英語装飾見出し（例: Where the Forest Becomes Home.）
+ * 1文字ずつ、下からふわっと浮かびながら現れる（ユーザー指示で design から変更）。
+ * 単語の途中では改行しない。動きを減らす設定のときは最初から表示する（global.css で一括停止）。
+ */
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: className = '' } = Astro.props;
+let i = 0;
+const words = text.split(' ').map((w) => [...w].map((c) => ({ c, i: i++ })));
+---
+<div aria-hidden="true" class:list={['display-text overflow-hidden', className]}>
+  {words.map((chars, wi) => (
+    <>
+      {wi > 0 && ' '}
+      <span class="inline-block whitespace-nowrap">
+        {chars.map(({ c, i }) => <span class="char" style={`--i:${i}`}>{c}</span>)}
+      </span>
+    </>
+  ))}
+</div>
+
+<style>
+  .char {
+    display: inline-block;
+    animation: kz-char 0.9s var(--ease-wood) both;
+    animation-delay: calc(0.2s + var(--i) * 0.035s);
+  }
+  @keyframes kz-char {
+    from {
+      opacity: 0;
+      transform: translateY(45%);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>
