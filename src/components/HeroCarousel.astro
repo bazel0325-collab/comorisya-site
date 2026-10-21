@@ -1,7 +1,7 @@
 ---
 /**
  * HOME ヒーローカルーセル（3秒ごと・ホバーで一時停止）
- * 切り替え：今の写真が拡大しながら消え、下から次の写真が現れる（ユーザー指示で design から変更）
+ * 切り替え：ワイプ。次の写真が左から右へ、今の写真を覆うように現れる（ユーザー指示で design から変更）
  */
 import { heroSlides } from '../data/site';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -74,8 +74,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const prev = cur;
       cur = (next + slides.length) % slides.length;
       slides.forEach((s, i) => {
-        // active：表示中／leaving：拡大しながら消える／idle：待機（見えない）
-        s.dataset.state = i === cur ? 'active' : i === prev && prev !== cur ? 'leaving' : 'idle';
+        // active：表示中（ワイプで現れる）／prev：直前の写真（下に残して覆われる）／idle：待機（見えない）
+        s.dataset.state = i === cur ? 'active' : i === prev && prev !== cur ? 'prev' : 'idle';
         s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
       });
       dots.forEach((d, i) => {
@@ -117,29 +117,34 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <style>
   @reference "../styles/global.css";
-  [data-slide] {
-    transition:
-      opacity 1.2s var(--ease-wood),
-      transform 1.2s var(--ease-wood);
-  }
-  /* 次の写真は今の写真の下にすぐ用意しておき、今の写真が拡大しながら消える */
+  /* ワイプ：次の写真（active）を直前の写真（prev）の上に重ね、左から右へ切り抜きを広げて見せる */
   [data-slide][data-state='active'] {
+    z-index: 2;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.2s var(--ease-wood);
+  }
+  [data-slide][data-state='prev'] {
     z-index: 1;
     opacity: 1;
-    transform: scale(1);
-    transition: none;
-  }
-  [data-slide][data-state='leaving'] {
-    z-index: 2;
-    opacity: 0;
-    transform: scale(1.08);
+    clip-path: inset(0 0 0 0);
     pointer-events: none;
   }
   [data-slide][data-state='idle'] {
     z-index: 0;
     opacity: 0;
-    transform: scale(1);
+    clip-path: inset(0 100% 0 0);
     pointer-events: none;
-    transition: none;
+  }
+  /* 現れる写真は少しだけ縮みながら落ち着く */
+  [data-slide] img {
+    transform: scale(1.06);
+  }
+  [data-slide][data-state='active'] img,
+  [data-slide][data-state='prev'] img {
+    transform: scale(1);
+  }
+  [data-slide][data-state='active'] img {
+    transition: transform 1.8s var(--ease-wood);
   }
 </style>
