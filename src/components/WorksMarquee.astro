@@ -17,9 +17,9 @@ const loop = [...works, ...works];
   <ul class="m-0 flex w-max list-none gap-4 p-0 sm:gap-6">
     {loop.map((w, i) => (
       <li class="flex-none" aria-hidden={i >= works.length ? 'true' : undefined}>
-        <figure class="m-0 flex w-[260px] flex-col gap-3 sm:w-[320px] lg:w-[400px]">
+        <figure class="m-0 flex w-[260px] flex-col gap-4 sm:w-[320px] lg:w-[400px]">
           <img src={w.src} alt={i >= works.length ? '' : w.alt} loading="lazy" class="aspect-[3/2] w-full bg-surface object-cover" />
-          <figcaption class="flex gap-3 font-serif text-caption tracking-[0.06em]">
+          <figcaption class="flex gap-4 font-serif text-caption tracking-[0.06em]">
             <span class="font-en text-[14px] leading-[1.6] font-medium text-muted">{w.no}</span>{w.cap}
           </figcaption>
         </figure>

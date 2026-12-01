@@ -28,7 +28,7 @@ import { company, companyProfile } from '../data/site';
         <p class="m-0">森で育った木が、家になり、家族の時間を支える。<br class="br-pc" />その長い時間に責任を持てる会社でありたいと<br class="br-pc" />考えています。</p>
         <p class="m-0">これからも、地元の木と、地元の暮らしを大切に、<br class="br-pc" />一棟ずつ誠実に家づくりを続けます。</p>
       </div>
-      <span class="self-start border-t border-line pt-5 font-mincho text-[16px] font-medium tracking-[0.12em]">代表取締役　○○　○○（ダミー）</span>
+      <span class="self-start border-t border-line pt-6 font-mincho text-[16px] font-medium tracking-[0.12em]">代表取締役　○○　○○（ダミー）</span>
     </div>
     <div class="flex justify-center lg:justify-end lg:pt-10">
       <img data-reveal src={withBase('/images/company-ceo.webp')} alt="図面を手に、木の家の室内から庭を眺める代表の後ろ姿" loading="lazy" class="aspect-[3/4] w-full max-w-[440px] bg-surface object-cover" />
@@ -44,8 +44,8 @@ import { company, companyProfile } from '../data/site';
       <dl data-reveal class="m-0 grid border-t border-ink sm:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[180px_minmax(0,1fr)]">
         {companyProfile.map((r) => (
           <>
-            <dt class="pt-5 font-mincho text-[15px] leading-[1.8] font-medium tracking-[0.1em] sm:border-b sm:border-line sm:py-[22px]">{r.k}</dt>
-            <dd class="m-0 border-b border-line pb-5 font-serif text-[15px] leading-[1.8] tracking-[0.06em] sm:py-[22px]">{r.v}</dd>
+            <dt class="pt-6 font-mincho text-[15px] leading-[1.8] font-medium tracking-[0.1em] sm:border-b sm:border-line sm:py-6">{r.k}</dt>
+            <dd class="m-0 border-b border-line pb-6 font-serif text-[15px] leading-[1.8] tracking-[0.06em] sm:py-6">{r.v}</dd>
           </>
         ))}
       </dl>
@@ -66,7 +66,7 @@ import { company, companyProfile } from '../data/site';
     <div data-reveal class="flex flex-col gap-6 sm:gap-8 lg:pl-16">
       <SectionHeading label="ACCESS" title="アクセス" id="access-title" />
       <p class="prose-body m-0">{company.zip}<br />{company.address}</p>
-      <p class="m-0 border-t border-line pt-5 font-serif text-[14px] leading-[2] tracking-[0.06em]">お車でお越しの方は、敷地内の駐車場をご利用ください。（ダミー）</p>
+      <p class="m-0 border-t border-line pt-6 font-serif text-[14px] leading-[2] tracking-[0.06em]">お車でお越しの方は、敷地内の駐車場をご利用ください。（ダミー）</p>
     </div>
     <!--
       地図の表示枠（住所がダミーのため枠のみ）。

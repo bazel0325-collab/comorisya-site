@@ -48,7 +48,7 @@ const ogImage = new URL(withBase('/og.jpg'), Astro.site ?? 'http://localhost').h
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-cream focus:p-3">本文へ移動</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-cream focus:p-4">本文へ移動</a>
     <Header current={current} />
     <main id="main">
       <slot />

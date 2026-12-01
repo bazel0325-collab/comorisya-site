@@ -29,9 +29,9 @@ import { serviceToc, woodUses } from '../data/site';
       {serviceToc.map((t) => (
         <a
           href={t.href}
-          class="flex min-h-12 items-baseline justify-between gap-3 border-b border-line px-1 py-4 last:border-b-0 sm:py-5 sm:nth-last-2:border-b-0 lg:nth-last-2:border-b-0 font-serif text-[13px] tracking-body no-underline transition-colors duration-300 hover:bg-surface hover:text-ink sm:text-[14px] lg:border-b-0 lg:py-6"
+          class="flex min-h-12 items-baseline justify-between gap-4 border-b border-line px-1 py-4 last:border-b-0 sm:py-6 sm:nth-last-2:border-b-0 lg:nth-last-2:border-b-0 font-serif text-[13px] tracking-body no-underline transition-colors duration-300 hover:bg-surface hover:text-ink sm:text-[14px] lg:border-b-0 lg:py-6"
         >
-          <span class="flex items-baseline gap-3 sm:gap-4"><span class="font-en text-[14px] font-medium text-muted">{t.no}</span>{t.label}</span>
+          <span class="flex items-baseline gap-4 sm:gap-4"><span class="font-en text-[14px] font-medium text-muted">{t.no}</span>{t.label}</span>
           <span class="font-en text-[16px] font-medium" aria-hidden="true">↓</span>
         </a>
       ))}
@@ -71,8 +71,8 @@ import { serviceToc, woodUses } from '../data/site';
       <dl data-reveal class="m-0 grid border-t border-ink sm:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]">
         {woodUses.map((u) => (
           <>
-            <dt class="pt-6 font-mincho text-[18px] leading-[1.6] font-medium tracking-body sm:border-b sm:border-line sm:py-7 sm:text-[20px]">{u.title}</dt>
-            <dd class="m-0 border-b border-line pt-1 pb-6 font-serif text-[15px] leading-[1.9] tracking-body sm:py-7 sm:text-[16px]">{u.body}</dd>
+            <dt class="pt-6 font-mincho text-[18px] leading-[1.6] font-medium tracking-body sm:border-b sm:border-line sm:py-8 sm:text-[20px]">{u.title}</dt>
+            <dd class="m-0 border-b border-line pt-1 pb-6 font-serif text-[15px] leading-[1.9] tracking-body sm:py-8 sm:text-[16px]">{u.body}</dd>
           </>
         ))}
       </dl>
@@ -93,12 +93,12 @@ import { serviceToc, woodUses } from '../data/site';
     <section id="after" aria-labelledby="after-title" class="on-dark relative flex min-h-[560px] scroll-mt-6 items-end overflow-hidden text-cream">
       <img src={withBase('/images/works-06-dusk.webp')} alt="夕暮れの中で明かりが灯る木の家の外観" loading="lazy" class="absolute inset-0 size-full object-cover" />
       <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(0deg,rgba(30,24,18,.78)_0%,rgba(30,24,18,.5)_55%,rgba(30,24,18,.2)_100%)] sm:bg-[linear-gradient(90deg,rgba(30,24,18,.72)_0%,rgba(30,24,18,.45)_55%,rgba(30,24,18,.15)_100%)]"></div>
-      <div data-reveal class="relative flex max-w-[620px] flex-col gap-6 px-6 py-14 sm:gap-7 sm:px-12 sm:py-16 lg:px-gutter lg:py-[88px]">
+      <div data-reveal class="relative flex max-w-[620px] flex-col gap-6 px-6 py-14 sm:gap-8 sm:px-12 sm:py-16 lg:px-gutter lg:py-[88px]">
         <span class="accent-line" aria-hidden="true"></span>
         <span class="label-en flex gap-4"><span>04</span><span>AFTER MAINTENANCE</span></span>
         <span class="font-serif text-[15px] font-medium tracking-[0.1em]">アフターメンテナンス</span>
         <h2 id="after-title" class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2"><Phrase text="建てたあとも、｜ずっと。" /></h2>
-        <div class="prose-body flex flex-col gap-5">
+        <div class="prose-body flex flex-col gap-6">
           <p class="m-0">お引き渡しのあとも、定期的にお伺いして、<br class="max-sm:hidden" />住まいの状態を確認します。</p>
           <p class="m-0">家のことで困ったときは、いつでもご連絡ください。</p>
         </div>

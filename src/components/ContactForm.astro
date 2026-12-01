@@ -10,38 +10,38 @@ import Button from './Button.astro';
 import { budgets, company, consultTypes, contactMethods } from '../data/site';
 
 const inputCls =
-  'w-full rounded-ui border border-line bg-transparent px-4 py-3.5 font-serif text-[16px] leading-[1.6] tracking-[0.06em] text-ink transition-colors duration-300 placeholder:text-muted/70 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[invalid=true]:border-error sm:text-[15px]';
-const labelCls = 'flex items-center gap-3 font-mincho text-[15px] font-medium tracking-body';
+  'w-full rounded-ui border border-line bg-transparent px-4 py-4 font-serif text-[16px] leading-[1.6] tracking-[0.06em] text-ink transition-colors duration-300 placeholder:text-muted/70 focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[invalid=true]:border-error sm:text-[15px]';
+const labelCls = 'flex items-center gap-4 font-mincho text-[15px] font-medium tracking-body';
 const errCls = 'font-serif text-caption leading-[1.6] tracking-[0.06em] text-error';
 ---
 <div data-contact class="min-w-0">
-  <form data-form novalidate class="flex flex-col gap-9 border-t border-ink pt-10 sm:pt-12" aria-describedby="form-note">
-    <div class="grid gap-9 sm:grid-cols-2 sm:gap-x-7">
-      <div class="flex flex-col gap-2.5">
+  <form data-form novalidate class="flex flex-col gap-10 border-t border-ink pt-10 sm:pt-12" aria-describedby="form-note">
+    <div class="grid gap-10 sm:grid-cols-2 sm:gap-x-8">
+      <div class="flex flex-col gap-2">
         <label for="f-name" class={labelCls}>お名前<span class="req">必須</span></label>
         <input id="f-name" type="text" name="name" autocomplete="name" placeholder="例）静岡 太郎" aria-required="true" aria-describedby="e-name" class={inputCls} />
         <p id="e-name" data-error="name" class={errCls} hidden></p>
       </div>
-      <div class="flex flex-col gap-2.5">
+      <div class="flex flex-col gap-2">
         <label for="f-kana" class={labelCls}>フリガナ<span class="req">必須</span></label>
         <input id="f-kana" type="text" name="kana" autocomplete="off" placeholder="例）シズオカ タロウ" aria-required="true" aria-describedby="e-kana" class={inputCls} />
         <p id="e-kana" data-error="kana" class={errCls} hidden></p>
       </div>
     </div>
 
-    <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-2">
       <label for="f-email" class={labelCls}>メールアドレス<span class="req">必須</span></label>
       <input id="f-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="例）example@example.com" aria-required="true" aria-describedby="e-email" class={inputCls} />
       <p id="e-email" data-error="email" class={errCls} hidden></p>
     </div>
 
-    <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-2">
       <label for="f-tel" class={labelCls}>電話番号<span class="opt">任意</span></label>
       <input id="f-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" aria-describedby="e-tel" class={inputCls} />
       <p id="e-tel" data-error="tel" class={errCls} hidden></p>
     </div>
 
-    <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-2">
       <label for="f-type" class={labelCls}>ご相談内容<span class="req">必須</span></label>
       <span class="relative block">
         <select id="f-type" name="type" aria-required="true" aria-describedby="e-type" class:list={[inputCls, 'cursor-pointer appearance-none pr-11']}>
@@ -53,12 +53,12 @@ const errCls = 'font-serif text-caption leading-[1.6] tracking-[0.06em] text-err
       <p id="e-type" data-error="type" class={errCls} hidden></p>
     </div>
 
-    <div class="grid gap-9 sm:grid-cols-2 sm:gap-x-7">
-      <div class="flex flex-col gap-2.5">
+    <div class="grid gap-10 sm:grid-cols-2 sm:gap-x-8">
+      <div class="flex flex-col gap-2">
         <label for="f-area" class={labelCls}>建築予定地<span class="opt">任意</span></label>
         <input id="f-area" type="text" name="area" autocomplete="off" placeholder="例）浜松市中央区（市区町村まででOK）" class={inputCls} />
       </div>
-      <div class="flex flex-col gap-2.5">
+      <div class="flex flex-col gap-2">
         <label for="f-budget" class={labelCls}>ご予算の目安<span class="opt">任意</span></label>
         <span class="relative block">
           <select id="f-budget" name="budget" class:list={[inputCls, 'cursor-pointer appearance-none pr-11']}>
@@ -70,11 +70,11 @@ const errCls = 'font-serif text-caption leading-[1.6] tracking-[0.06em] text-err
       </div>
     </div>
 
-    <fieldset class="m-0 flex flex-col gap-2.5 border-0 p-0">
-      <legend class:list={[labelCls, 'mb-2.5 p-0']}>ご希望の連絡方法<span class="opt">任意</span></legend>
-      <div class="flex gap-3">
+    <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+      <legend class:list={[labelCls, 'mb-2 p-0']}>ご希望の連絡方法<span class="opt">任意</span></legend>
+      <div class="flex gap-4">
         {contactMethods.map((m, i) => (
-          <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-ui border border-line py-3 pr-7 pl-5 font-serif text-[15px] leading-[1.6] tracking-[0.06em] transition-colors duration-300 has-checked:border-ink has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
+          <label class="flex min-h-12 cursor-pointer items-center gap-4 rounded-ui border border-line py-4 pr-8 pl-6 font-serif text-[15px] leading-[1.6] tracking-[0.06em] transition-colors duration-300 has-checked:border-ink has-checked:bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">
             <input type="radio" name="method" value={m} checked={i === 0} class="peer sr-only" />
             <span aria-hidden="true" class="grid size-3.5 place-items-center rounded-full border border-ink after:size-1.5 after:rounded-full after:bg-transparent after:content-[''] peer-checked:after:bg-ink"></span>
             <span class="whitespace-nowrap">{m}</span>
@@ -83,13 +83,13 @@ const errCls = 'font-serif text-caption leading-[1.6] tracking-[0.06em] text-err
       </div>
     </fieldset>
 
-    <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-2">
       <label for="f-message" class={labelCls}>メッセージ<span class="opt">任意</span></label>
       <textarea id="f-message" name="message" rows="6" placeholder="ご要望やご質問をご自由にお書きください。" class:list={[inputCls, 'resize-y leading-[1.9]']}></textarea>
     </div>
 
-    <div class="flex flex-col gap-2.5 border-y border-line py-7">
-      <label class="flex min-h-12 cursor-pointer flex-wrap items-center gap-3.5 font-serif text-[15px] leading-[1.6] tracking-[0.06em]">
+    <div class="flex flex-col gap-2 border-y border-line py-8">
+      <label class="flex min-h-12 cursor-pointer flex-wrap items-center gap-4 font-serif text-[15px] leading-[1.6] tracking-[0.06em]">
         <input type="checkbox" name="agree" aria-required="true" aria-describedby="e-agree" class="m-0 size-[18px] cursor-pointer accent-ink" />
         <span><a href={company.privacyPolicy} class="link-under">個人情報の取り扱いについて</a>に同意する</span>
         <span class="req">必須</span>
@@ -97,8 +97,8 @@ const errCls = 'font-serif text-caption leading-[1.6] tracking-[0.06em] text-err
       <p id="e-agree" data-error="agree" class={errCls} hidden></p>
     </div>
 
-    <div class="flex flex-col gap-5">
-      <Button type="submit" gap="lg" class="py-[18px]">送信する</Button>
+    <div class="flex flex-col gap-6">
+      <Button type="submit" gap="lg" class="py-4">送信する</Button>
       <p data-error-summary role="alert" class="m-0 font-serif text-[14px] leading-[1.6] tracking-[0.06em] text-error"></p>
       <p id="form-note" class="m-0 font-serif text-caption leading-[1.8] tracking-[0.06em] text-muted">ご入力いただいた内容は、お問い合わせへの対応のみに使用します。</p>
     </div>

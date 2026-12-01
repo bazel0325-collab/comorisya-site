@@ -5,8 +5,8 @@ import Phrase from './Phrase.astro';
 import { company, contactBand } from '../data/site';
 ---
 <section aria-labelledby="contact-band-title" class="wrap px-gutter-sp sm:px-10 lg:px-gutter">
-  <div data-reveal class="grid gap-12 bg-surface px-5 py-16 sm:px-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16 lg:px-gutter lg:py-24">
-    <div class="flex flex-col gap-6 max-lg:max-w-[600px] lg:gap-7">
+  <div data-reveal class="grid gap-12 bg-surface px-6 py-16 sm:px-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16 lg:px-gutter lg:py-24">
+    <div class="flex flex-col gap-6 max-lg:max-w-[600px] lg:gap-8">
       <span class="label-en">{contactBand.label}</span>
       <h2 id="contact-band-title" class="m-0 font-mincho text-[24px] leading-[1.5] font-medium tracking-body sm:text-h2"><Phrase text={contactBand.title} /></h2>
       <p class="prose-body m-0">
@@ -14,8 +14,8 @@ import { company, contactBand } from '../data/site';
       </p>
     </div>
     <div class="flex flex-col gap-6">
-      <Button href={withBase('/contact/')} block gap="sm" class="py-[18px]! sm:px-8!">{contactBand.cta}</Button>
-      <div class="flex flex-col gap-1.5 border-t border-line pt-5">
+      <Button href={withBase('/contact/')} block gap="sm" class="py-4! sm:px-8!">{contactBand.cta}</Button>
+      <div class="flex flex-col gap-2 border-t border-line pt-6">
         <span class="font-en text-[13px] font-semibold tracking-label">TEL</span>
         <a href={company.telHref} class="tap self-start font-en text-[32px] font-medium tracking-[0.06em] no-underline">{company.tel}</a>
         <span class="font-serif text-[14px] leading-[1.7] tracking-[0.06em]">受付 {company.hours}</span>

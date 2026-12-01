@@ -55,7 +55,7 @@
   --spacing-section: 128px; /* セクション上下（PC） */
   --spacing-section-sp: 72px; /* セクション上下（スマホ） */
   --spacing-gutter: 64px; /* ヘッダー・写真の左右（PC） */
-  --spacing-gutter-sp: 20px; /* 同（スマホ） */
+  --spacing-gutter-sp: 24px; /* 同（スマホ） */
   --spacing-indent: 128px; /* 本文ブロックの左端（PC） */
 
   /* Radius */

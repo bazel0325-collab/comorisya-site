@@ -19,11 +19,15 @@
 | `README.md` | 上記の要約とデザイントークン |
 
 - **design/*.dc.html と CONTENTS.md・DESIGN.md が食い違う場合は design 側を優先する**（ユーザーと調整済み）。
-  - 例: HOME に「家づくりの流れ」「会社概要の抜粋」「誘導帯」は置かない／ヘッダーは固定しない／PHILOSOPHY の背景は写真のぼかしではなくグラデーションのぼかし。
+  - 例: HOME に「家づくりの流れ」「会社概要の抜粋」は置かない／ヘッダーは固定しない／PHILOSOPHY の背景は写真のぼかしではなくグラデーションのぼかし。
 - **ユーザー指示で design から変更済みの箇所**（design に戻さないこと）
   - HOME のヒーローカルーセル：3秒ごとに切り替え（design は5秒）。切り替えはワイプ（次の写真が左から右へ、今の写真を覆うように現れる。写真は少し縮みながら落ち着く）。design はフェード＋縮小。
   - ページ上部の英語装飾見出し（Where the Forest Becomes Home. など）：1文字ずつ下から浮かびながら現れる（`DisplayText` コンポーネント。design はフェードのみ）。
   - HOME のヒーロー写真の大きさ：PC は画面の高さに合わせて `clamp(560px, 100svh - 200px, 780px)`（design は 520px 固定）、タブレットは 4:3。スマホは design どおり（左右に余白あり）。
+- **five-web-design-skills（ユーザー提供のスキル）を反映済み**（design より優先）
+  - 余白は **8の倍数** にそろえる（Tailwind の数値クラスは偶数＝8px刻み。`gap-3`・`py-5`・`[18px]` のような値は使わない）。点や線の位置合わせなど、部品の形を合わせる値だけは例外。スマホの左右余白（`gutter-sp`）は 24px。
+  - HOME の最後にもお問い合わせ誘導帯を置く。
+  - スクロール中の固定「お問い合わせ」ボタンは全画面幅で出す（スマホは画面下に横幅いっぱい、タブレット・PC は右下に小さく）。CONTACT ページとフッター付近では出さない。
 - **ヒーローカルーセルに一時停止ボタンは付けない**（ユーザー判断）。マウスを乗せる・キーボードで操作すると止まる動きは残す。
 - design にもない要素（1024〜1279px の見せ方、スマホのレイアウトなど）は DESIGN.md に沿って作る。仕様にない要素を足すときは、事前にユーザーに確認するか、デザインシステムに沿って作ったうえで「推定」と伝える。
 
@@ -57,7 +61,7 @@ npm run images   # public/images/ の JPG・PNG を WebP に変換（写真を�
 src/
   styles/global.css        デザイントークン（@theme）・共通ユーティリティ
   data/site.ts             文言・会社情報（差し替えはここに集約）
-  layouts/BaseLayout.astro head・ヘッダー・全画面メニュー・フッター・スマホ固定ボタン
+  layouts/BaseLayout.astro head・ヘッダー・全画面メニュー・フッター・固定お問い合わせボタン
   components/              共通: Header / MenuOverlay / ContactBand / Footer / MobileCta
                            部品: Logo / Button / SectionHeading / PageTitle / OverlapPhotos
                            ページ専用: HeroCarousel / WorksMarquee / Philosophy（HOME）
@@ -93,7 +97,7 @@ src/lib/url.ts             withBase()：公開先のベースパスを付ける
 | 日本語見出し | `font-mincho` | Shippori Mincho 500/600 | |
 | 本文 | `font-serif` | Noto Serif JP 400/500 | |
 | 英語見出し・ラベル・数字 | `font-en` | Cormorant Garamond 500/600 | |
-| 余白 | `p-section` / `p-gutter` / `pl-indent` | 128 / 64 / 128px | スマホは `*-section-sp`（72px）・`*-gutter-sp`（20px） |
+| 余白 | `p-section` / `p-gutter` / `pl-indent` | 128 / 64 / 128px | スマホは `*-section-sp`（72px）・`*-gutter-sp`（24px）。余白は8の倍数のみ |
 | 角丸 | `rounded-ui` | 2px | ボタン・ナビのみ |
 | イージング | `ease-wood` | `cubic-bezier(0.22,0.61,0.36,1)` | |
 
@@ -113,7 +117,7 @@ src/lib/url.ts             withBase()：公開先のベースパスを付ける
 - ブレイクポイント: スマホ 〜639px／タブレット `sm`（640〜1023px）／PC `lg`（1024px〜）。design の 1280px の数値は `xl` で再現する。
 - モバイルファーストで書く。スマホでは中央ナビを隠しハンバーガーだけ残す、文章→写真の縦並び（重ね写真の重なりは残す）、3つの円・流れ図・沿革は縦並び、セクション余白は 72px。
 - タップできる要素は高さ 48px 以上、電話番号は `tel:` リンクにする。
-- スマホでは画面下に「お問い合わせ」固定ボタン（スクロール開始後に表示、フッター付近で非表示、CONTACT ページでは出さない）。
+- スクロール開始後に「お問い合わせ」固定ボタンを表示（スマホは画面下に横幅いっぱい、タブレット・PC は右下。フッター付近で非表示、CONTACT ページでは出さない）。
 
 ### 動き
 

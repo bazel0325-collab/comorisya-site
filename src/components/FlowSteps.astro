@@ -12,7 +12,7 @@ const lastIndex = flowSteps.length - 1;
       <li
         data-reveal
         style={`--reveal-delay:${i * 0.1}s`}
-        class="relative grid grid-cols-[64px_minmax(0,1fr)] gap-x-6 pb-10 last:pb-0 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-10 lg:flex lg:flex-col lg:items-center lg:gap-7 lg:px-2 lg:pb-0 xl:px-3.5"
+        class="relative grid grid-cols-[64px_minmax(0,1fr)] gap-x-6 pb-10 last:pb-0 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-x-10 lg:flex lg:flex-col lg:items-center lg:gap-8 lg:px-2 lg:pb-0 xl:px-4"
       >
         {/* 縦並び時の連結線 */}
         <span
@@ -32,7 +32,7 @@ const lastIndex = flowSteps.length - 1;
           <span class="font-en text-[9px] font-semibold tracking-label sm:text-[10px]">STEP</span>
           <span class="font-en text-[22px] leading-none font-medium sm:text-[28px]">{f.no}</span>
         </span>
-        <div class="flex flex-col gap-3 pt-3 sm:pt-6 lg:w-full lg:items-center lg:gap-3.5 lg:pt-0">
+        <div class="flex flex-col gap-4 pt-4 sm:pt-6 lg:w-full lg:items-center lg:gap-4 lg:pt-0">
           <h3 class="m-0 font-mincho text-[18px] leading-[1.5] font-medium tracking-[0.06em] lg:text-center lg:text-[16px] xl:text-[19px] xl:whitespace-nowrap"><Phrase text={f.step} /></h3>
           <span aria-hidden="true" class="h-px w-6 bg-accent"></span>
           <p class="m-0 font-serif text-[14px] leading-[1.9] tracking-[0.04em] text-pretty">{f.desc}</p>

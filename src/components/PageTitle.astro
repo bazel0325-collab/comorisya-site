@@ -21,8 +21,8 @@ const { display, label, title, lead, spacious = false } = Astro.props;
       spacious ? 'pb-14 lg:pb-24' : 'pb-10 lg:pb-16',
     ]}
   >
-    <span class="label-en lg:pt-3">{label}</span>
-    <div class="flex flex-col gap-5 lg:gap-6">
+    <span class="label-en lg:pt-4">{label}</span>
+    <div class="flex flex-col gap-6 lg:gap-6">
       <h1 class="m-0 font-mincho text-[30px] leading-[1.4] font-medium tracking-body sm:text-[40px] lg:text-h1-sub"><Phrase text={title} /></h1>
       {lead && (
         <p class="m-0 font-serif text-[15px] leading-[1.9] font-medium tracking-[0.12em] sm:text-lead">
