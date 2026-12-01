@@ -1,5 +1,6 @@
 ---
 /** 沿革：PC は横タイムライン（1px 線上に 11px の点・最新年のみ塗り）、スマホ・タブレットは縦 */
+import Phrase from './Phrase.astro';
 import { history } from '../data/site';
 const lastIndex = history.length - 1;
 ---
@@ -20,7 +21,7 @@ const lastIndex = history.length - 1;
           i === lastIndex ? 'bg-ink' : 'bg-cream',
         ]}
       ></span>
-      <p class="m-0 font-serif text-[15px] leading-[1.9] tracking-[0.06em]">{y.text}</p>
+      <p class="m-0 font-serif text-[15px] leading-[1.9] tracking-[0.06em]"><Phrase text={y.text} /></p>
     </li>
   ))}
 </ol>

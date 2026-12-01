@@ -1,5 +1,6 @@
 ---
 /** 家づくりの流れ：PC は 88px の円を1px線でつないだ横並び、スマホ・タブレットは縦並び */
+import Phrase from './Phrase.astro';
 import { flowSteps } from '../data/site';
 const lastIndex = flowSteps.length - 1;
 ---
@@ -32,7 +33,7 @@ const lastIndex = flowSteps.length - 1;
           <span class="font-en text-[22px] leading-none font-medium sm:text-[28px]">{f.no}</span>
         </span>
         <div class="flex flex-col gap-3 pt-3 sm:pt-6 lg:w-full lg:items-center lg:gap-3.5 lg:pt-0">
-          <h3 class="m-0 font-mincho text-[18px] leading-[1.5] font-medium tracking-[0.06em] lg:text-center lg:text-[16px] xl:text-[19px] xl:whitespace-nowrap">{f.step}</h3>
+          <h3 class="m-0 font-mincho text-[18px] leading-[1.5] font-medium tracking-[0.06em] lg:text-center lg:text-[16px] xl:text-[19px] xl:whitespace-nowrap"><Phrase text={f.step} /></h3>
           <span aria-hidden="true" class="h-px w-6 bg-accent"></span>
           <p class="m-0 font-serif text-[14px] leading-[1.9] tracking-[0.04em] text-pretty">{f.desc}</p>
         </div>
