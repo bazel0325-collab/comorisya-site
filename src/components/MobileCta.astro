@@ -1,8 +1,10 @@
 ---
 /** スマホ用：画面下の「お問い合わせ」固定ボタン（スクロール開始後に表示、フッター付近では非表示） */
 ---
-<div
+<aside
+  aria-label="お問い合わせ"
   data-mobile-cta
+  inert
   class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full px-gutter-sp pt-3 pb-[max(12px,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,transform] duration-300 ease-wood sm:hidden data-[show]:pointer-events-auto data-[show]:translate-y-0 data-[show]:opacity-100"
 >
   <a
@@ -11,4 +13,4 @@
   >
     お問い合わせ・お見積り<span class="font-en text-[16px]" aria-hidden="true">→</span>
   </a>
-</div>
+</aside>

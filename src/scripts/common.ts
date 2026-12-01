@@ -90,6 +90,8 @@ function initMobileCta() {
     const show = window.scrollY > 120 && !nearFooter;
     if (show) cta!.dataset.show = '';
     else delete cta!.dataset.show;
+    // 隠れている間はキーボード操作・読み上げの対象から外す
+    cta!.inert = !show;
   }
   window.addEventListener('scroll', update, { passive: true });
   update();
