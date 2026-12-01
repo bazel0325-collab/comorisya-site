@@ -15,7 +15,10 @@ npm run build    # dist/ に静的ファイルを出力
 npm run preview  # ビルド結果の確認
 npm run check    # 型チェック
 npm run build:preview  # comorisya-preview/ にダブルクリックで開ける版を作る
+npm run images   # public/images/ の JPG・PNG を WebP に変換（写真を差し替えたとき）
 ```
+
+**公開**：GitHub Pages（`https://bazel0325-collab.github.io/comorisya-site/`）。このブランチに push すると `.github/workflows/deploy.yml` が自動で公開する。
 
 **サイトをすぐ見たいとき**：GitHub から ZIP をダウンロードし、`comorisya-preview/index.html` をダブルクリックするとブラウザで開けます（フォント読み込みのためインターネット接続が必要）。
 

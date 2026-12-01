@@ -13,7 +13,7 @@ const OUT = 'comorisya-preview';
 const pages = { '/': 'index.html', '/service/': 'service.html', '/company/': 'company.html', '/contact/': 'contact.html' };
 
 rmSync(TMP, { recursive: true, force: true });
-execSync(`npx astro build --outDir ${TMP}`, { stdio: 'inherit' });
+execSync(`npx astro build --base / --outDir ${TMP}`, { stdio: 'inherit' });
 
 // service/index.html → service.html（すべてのページを同じ階層に置く）
 for (const [path, file] of Object.entries(pages)) {

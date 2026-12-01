@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import DisplayText from '../components/DisplayText.astro';
@@ -29,7 +30,7 @@ const pickup = news[0];
         <p class="m-0 font-serif text-[15px] leading-[1.8] font-medium tracking-lead sm:text-lead">
           静岡の天竜杉・天竜ヒノキで建てる、注文住宅。
         </p>
-        <Button href="/contact/">見積り・相談はこちら</Button>
+        <Button href={withBase('/contact/')}>見積り・相談はこちら</Button>
       </div>
       <a
         href={pickup.href}
@@ -45,7 +46,7 @@ const pickup = news[0];
     </div>
 
     <div class="relative mx-gutter-sp aspect-[4/3] overflow-hidden bg-surface sm:mx-10 sm:aspect-[16/9] lg:mx-gutter lg:aspect-[16/7]">
-      <img src="/images/hero-family.jpg" alt="山並みを望む木の家のダイニングで食事をする家族" class="absolute inset-0 size-full animate-zoom object-cover" />
+      <img src={withBase('/images/hero-family.webp')} alt="山並みを望む木の家のダイニングで食事をする家族" class="absolute inset-0 size-full animate-zoom object-cover" />
     </div>
   </section>
 
@@ -61,12 +62,12 @@ const pickup = news[0];
       <div class="flex items-center gap-5 border-y border-line py-5 font-en text-[22px] font-medium tracking-[0.1em]">
         <span>Forest</span><span class="text-accent" aria-hidden="true">/</span><span>Craft</span><span class="text-accent" aria-hidden="true">/</span><span>Home</span>
       </div>
-      <a href="/company/" class="link-under tap self-start font-serif text-[15px] tracking-body">会社概要を見る →</a>
+      <a href={withBase('/company/')} class="link-under tap self-start font-serif text-[15px] tracking-body">会社概要を見る →</a>
     </div>
     <OverlapPhotos
       class="xl:w-[525px] xl:max-w-none"
-      back={{ src: '/images/slide-4-carpenter.jpg', alt: '鉋で木材を削る大工の手元', position: '30% 50%' }}
-      front={{ src: '/images/about-meeting-2.jpg', alt: '打ち合わせをするスタッフとご家族の後ろ姿' }}
+      back={{ src: withBase('/images/slide-4-carpenter.webp'), alt: '鉋で木材を削る大工の手元', position: '30% 50%' }}
+      front={{ src: withBase('/images/about-meeting-2.webp'), alt: '打ち合わせをするスタッフとご家族の後ろ姿' }}
     />
   </section>
 

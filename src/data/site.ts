@@ -3,6 +3,8 @@
  * 社名・住所・電話・数値はすべてダミー。営業先ごとにここを差し替える。
  */
 
+import { withBase } from '../lib/url';
+
 export const company = {
   name: '木守舎',
   nameEn: 'KOMORISHA',
@@ -29,10 +31,10 @@ export const meta = {
 export type PageKey = 'home' | 'service' | 'company' | 'contact';
 
 export const nav: { key: PageKey; href: string; en: string; ja: string }[] = [
-  { key: 'home', href: '/', en: 'HOME', ja: 'ホーム' },
-  { key: 'service', href: '/service/', en: 'SERVICE', ja: '事業内容' },
-  { key: 'company', href: '/company/', en: 'COMPANY', ja: '会社概要' },
-  { key: 'contact', href: '/contact/', en: 'CONTACT', ja: 'お問い合わせ' },
+  { key: 'home', href: withBase('/'), en: 'HOME', ja: 'ホーム' },
+  { key: 'service', href: withBase('/service/'), en: 'SERVICE', ja: '事業内容' },
+  { key: 'company', href: withBase('/company/'), en: 'COMPANY', ja: '会社概要' },
+  { key: 'contact', href: withBase('/contact/'), en: 'CONTACT', ja: 'お問い合わせ' },
 ];
 
 export const contactBand = {
@@ -45,10 +47,10 @@ export const contactBand = {
 /* ---------- HOME ---------- */
 
 export const heroSlides = [
-  { src: '/images/slide-1-living.jpg', alt: '木の香りが感じられる、自然光の入る住まいのリビング' },
-  { src: '/images/slide-2-atrium.jpg', alt: '高い天井に木の梁が見える吹き抜け' },
-  { src: '/images/slide-3-exterior.jpg', alt: '木々に囲まれた、杉板張りの木の家の外観' },
-  { src: '/images/slide-4-carpenter.jpg', alt: '鉋で木材を削る大工の手元' },
+  { src: withBase('/images/slide-1-living.webp'), alt: '木の香りが感じられる、自然光の入る住まいのリビング' },
+  { src: withBase('/images/slide-2-atrium.webp'), alt: '高い天井に木の梁が見える吹き抜け' },
+  { src: withBase('/images/slide-3-exterior.webp'), alt: '木々に囲まれた、杉板張りの木の家の外観' },
+  { src: withBase('/images/slide-4-carpenter.webp'), alt: '鉋で木材を削る大工の手元' },
 ];
 
 export const news = [
@@ -58,12 +60,12 @@ export const news = [
 ];
 
 export const works = [
-  { no: '01', src: '/images/works-01-living.jpg', cap: '木のぬくもりが広がるリビング', alt: '無垢の床と大きな窓があるリビング' },
-  { no: '02', src: '/images/works-02-atrium.jpg', cap: '光の入る吹き抜け', alt: '高い天井に木の梁が見える吹き抜け' },
-  { no: '03', src: '/images/works-03-dining.jpg', cap: '家族が集まるダイニング', alt: '木のテーブルが置かれたダイニング' },
-  { no: '04', src: '/images/works-04-entrance.jpg', cap: '杉の香る玄関', alt: '杉板の壁が見える玄関' },
-  { no: '05', src: '/images/works-05-engawa.jpg', cap: '庭とつながる縁側', alt: '庭に面した木の縁側' },
-  { no: '06', src: '/images/works-06-dusk.jpg', cap: '夕暮れの外観', alt: '夕暮れの中で明かりが灯る木の家の外観' },
+  { no: '01', src: withBase('/images/works-01-living.webp'), cap: '木のぬくもりが広がるリビング', alt: '無垢の床と大きな窓があるリビング' },
+  { no: '02', src: withBase('/images/works-02-atrium.webp'), cap: '光の入る吹き抜け', alt: '高い天井に木の梁が見える吹き抜け' },
+  { no: '03', src: withBase('/images/works-03-dining.webp'), cap: '家族が集まるダイニング', alt: '木のテーブルが置かれたダイニング' },
+  { no: '04', src: withBase('/images/works-04-entrance.webp'), cap: '杉の香る玄関', alt: '杉板の壁が見える玄関' },
+  { no: '05', src: withBase('/images/works-05-engawa.webp'), cap: '庭とつながる縁側', alt: '庭に面した木の縁側' },
+  { no: '06', src: withBase('/images/works-06-dusk.webp'), cap: '夕暮れの外観', alt: '夕暮れの中で明かりが灯る木の家の外観' },
 ];
 
 export const philosophy = [

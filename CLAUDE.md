@@ -24,6 +24,7 @@
   - HOME のヒーローカルーセル：3秒ごとに切り替え（design は5秒）。切り替えはワイプ（次の写真が左から右へ、今の写真を覆うように現れる。写真は少し縮みながら落ち着く）。design はフェード＋縮小。
   - ページ上部の英語装飾見出し（Where the Forest Becomes Home. など）：1文字ずつ下から浮かびながら現れる（`DisplayText` コンポーネント。design はフェードのみ）。
   - HOME のヒーロー写真の大きさ：PC は画面の高さに合わせて `clamp(560px, 100svh - 200px, 780px)`（design は 520px 固定）、タブレットは 4:3。スマホは design どおり（左右に余白あり）。
+- **ヒーローカルーセルに一時停止ボタンは付けない**（ユーザー判断）。マウスを乗せる・キーボードで操作すると止まる動きは残す。
 - design にもない要素（1024〜1279px の見せ方、スマホのレイアウトなど）は DESIGN.md に沿って作る。仕様にない要素を足すときは、事前にユーザーに確認するか、デザインシステムに沿って作ったうえで「推定」と伝える。
 
 ## コマンド
@@ -35,9 +36,17 @@ npm run build    # dist/ に静的ファイルを出力
 npm run preview
 npm run check    # astro check（型チェック）
 npm run build:preview  # comorisya-preview/ にダブルクリックで開ける版を作る
+npm run images   # public/images/ の JPG・PNG を WebP に変換（写真を差し替えたとき）
 ```
 
 変更後は最低でも `npm run build` と `npm run check` を通す。サイトの見た目・文言・動きを変えたら `npm run build:preview` も実行し、`comorisya-preview/` を一緒にコミットする（ユーザーは GitHub の ZIP からこのフォルダの `index.html` を開いて確認する）。`comorisya-preview/` は自動生成なので直接編集しない。見た目を変えたら 375 / 768 / 1024 / 1280px で表示を確認し、横スクロールが出ないこと（`scrollWidth` が画面幅と一致すること）を確かめる。
+
+## 公開（GitHub Pages）
+
+- 公開先は GitHub Pages：`https://bazel0325-collab.github.io/comorisya-site/`。`.github/workflows/deploy.yml` が、このブランチへの push のたびにビルドして公開する。
+- サイトはリポジトリ名の下（`/comorisya-site/`）に置かれるため、**サイト内のリンク・画像のパスは必ず `withBase()`（`src/lib/url.ts`）を通す**。`href="/service/"` や `'/images/x.webp'` を直接書くと公開先でリンク切れになる。
+- 公開先やリポジトリ名を変えたら `astro.config.mjs` の `site` と `base` も変える（独自ドメインなら `base: '/'`）。
+- ダブルクリック版（`comorisya-preview/`）はベースパスなしでビルドしている（`tools/build-static-preview.mjs`）。
 
 ## 技術構成
 
@@ -55,7 +64,9 @@ src/
                                        FlowSteps / Faq（SERVICE）/ HistoryTimeline（COMPANY）/ ContactForm（CONTACT）
   scripts/common.ts        メニュー開閉・スクロール表示・スマホ固定ボタン
   pages/                   index / service / company / contact
-public/images/             写真（AI 生成・差し替え前提）
+public/images/             写真（AI 生成・差し替え前提）。WebP。差し替えは JPG/PNG を置いて npm run images
+public/og.jpg              SNS のサムネイル（npm run images が slide-1 から作る）
+src/lib/url.ts             withBase()：公開先のベースパスを付ける
 ```
 
 ## コーディングのルール

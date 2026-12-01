@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import MenuOverlay from '../components/MenuOverlay.astro';
@@ -18,6 +19,8 @@ const { current, title, description = meta.description, mobileCta = true } = Ast
 const pageTitle = title ? `${title} | ${meta.siteName}` : meta.title;
 const ogTitle = title ? pageTitle : meta.ogTitle;
 const ogDescription = title ? description : meta.ogDescription;
+// SNS のサムネイルは完全な URL が必要（astro.config の site ＋ ベースパス）
+const ogImage = new URL(withBase('/og.jpg'), Astro.site ?? 'http://localhost').href;
 ---
 <!doctype html>
 <html lang="ja">
@@ -30,11 +33,12 @@ const ogDescription = title ? description : meta.ogDescription;
     <meta property="og:site_name" content={meta.siteName} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
-    <meta property="og:image" content="/images/slide-1-living.jpg" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F6F2EA" />
     <!-- サンプルサイトのため検索エンジンに登録しない（公開時は削除） -->
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

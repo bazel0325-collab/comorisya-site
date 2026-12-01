@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 /** HOME：家づくりの考え方（暗い背景＋右上写真＋1px線の円×3） */
 import { philosophy } from '../data/site';
 ---
@@ -9,7 +10,7 @@ import { philosophy } from '../data/site';
 
   <div class="wrap relative px-gutter-sp pt-[calc(33vw+48px)] pb-section-sp sm:px-10 sm:pt-24 sm:pb-28 lg:px-24 lg:pt-section lg:pb-36">
     <img
-      src="/images/philosophy-lumber.jpg"
+      src={withBase('/images/philosophy-lumber.webp')}
       alt="積まれた天竜杉の角材"
       loading="lazy"
       class="absolute top-0 right-0 aspect-[4/3] w-[44%] bg-surface object-cover sm:w-[240px] lg:w-[320px]"
