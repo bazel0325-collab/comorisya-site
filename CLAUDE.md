@@ -66,7 +66,7 @@ src/
                            部品: Logo / Button / SectionHeading / PageTitle / OverlapPhotos
                            ページ専用: HeroCarousel / WorksMarquee / Philosophy（HOME）
                                        FlowSteps / Faq（SERVICE）/ HistoryTimeline（COMPANY）/ ContactForm（CONTACT）
-  scripts/common.ts        メニュー開閉・スクロール表示・スマホ固定ボタン
+  scripts/common.ts        メニュー開閉・スクロール表示・固定お問い合わせボタン
   pages/                   index / service / company / contact
 public/images/             写真（AI 生成・差し替え前提）。WebP。差し替えは JPG/PNG を置いて npm run images
 public/og.jpg              SNS のサムネイル（npm run images が slide-1 から作る）
