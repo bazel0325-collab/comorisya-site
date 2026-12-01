@@ -52,9 +52,9 @@ export const heroSlides = [
 ];
 
 export const news = [
-  { date: '2026.10.05', title: '完成見学会のお知らせ（ダミー）', href: '#' },
-  { date: '2026.09.20', title: '家づくり相談会を開催します（ダミー）', href: '#' },
-  { date: '2026.09.01', title: 'ホームページをリニューアルしました（ダミー）', href: '#' },
+  { date: '2026.10.05', title: '完成見学会のお知らせ', href: '#' },
+  { date: '2026.09.20', title: '家づくり相談会を開催します', href: '#' },
+  { date: '2026.09.01', title: 'ホームページをリニューアルしました', href: '#' },
 ];
 
 export const works = [
