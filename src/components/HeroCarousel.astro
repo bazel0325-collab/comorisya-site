@@ -1,7 +1,8 @@
 ---
 /**
- * HOME ヒーローカルーセル（3秒ごと・ホバーで一時停止）
- * 切り替え：ワイプ。次の写真が左から右へ、今の写真を覆うように現れる（ユーザー指示で design から変更）
+ * HOME ヒーローカルーセル（4秒ごと・ホバーで一時停止）
+ * 切り替え：奥行きスライド。次の写真が右から滑り込み（中の写真は少し遅れて動く）、
+ * 前の写真は少し奥へ下がって暗くなる（ユーザーが3案から選んだ案C。design から変更）
  */
 import { heroSlides } from '../data/site';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -30,6 +31,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         loading={i === 0 ? 'eager' : 'lazy'}
         fetchpriority={i === 0 ? 'high' : 'auto'}
       />
+      <div data-shade aria-hidden="true" class="absolute inset-0 bg-ink"></div>
     </div>
   ))}
   <div class="absolute right-4 bottom-4 z-10 flex items-center gap-4 rounded-ui bg-glass px-4 py-2 text-cream backdrop-blur-[8px] sm:right-6 sm:bottom-6">
@@ -64,7 +66,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-slide-dot]'));
     const no = root.querySelector('[data-slide-no]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const INTERVAL = 3000; // 次の写真までの間隔（ミリ秒）
+    const INTERVAL = 4000; // 次の写真までの間隔（ミリ秒）
     let cur = 0;
     let paused = false;
 
@@ -74,10 +76,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const prev = cur;
       cur = (next + slides.length) % slides.length;
       slides.forEach((s, i) => {
-        // active：表示中（ワイプで現れる）／prev：直前の写真（下に残して覆われる）／idle：待機（見えない）
-        s.dataset.state = i === cur ? 'active' : i === prev && prev !== cur ? 'prev' : 'idle';
+        // active：表示中（右から滑り込む）／prev：直前の写真（奥へ下がって暗くなる）
+        // old：その前の写真（切り替えが続いても空白を出さないよう下に残す）／idle：待機（見えない）
+        const wasPrev = s.dataset.state === 'prev';
+        if (i === cur) s.dataset.state = 'start';
+        else if (i === prev && prev !== cur) s.dataset.state = 'prev';
+        else s.dataset.state = wasPrev ? 'old' : 'idle';
         s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
       });
+      // 右端に置いた状態を一度描画してから、滑り込みを始める
+      void slides[cur].offsetWidth;
+      slides[cur].dataset.state = 'active';
       dots.forEach((d, i) => {
         const on = i === cur;
         const bar = d.firstElementChild as HTMLElement;
@@ -117,34 +126,47 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <style>
   @reference "../styles/global.css";
-  /* ワイプ：次の写真（active）を直前の写真（prev）の上に重ね、左から右へ切り抜きを広げて見せる */
+  /* 奥行きスライド：滑り込む写真と、奥へ下がる写真が同じ速さ・同じ動き方で動く */
+  [data-slide] {
+    --slide-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  [data-slide] [data-shade] {
+    opacity: 0;
+  }
+  [data-slide][data-state='start'] {
+    z-index: 2;
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  [data-slide][data-state='start'] img {
+    transform: translateX(-40%);
+  }
   [data-slide][data-state='active'] {
     z-index: 2;
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 1.2s var(--ease-wood);
+    transform: translateX(0);
+    pointer-events: auto;
+    transition: transform 1.2s var(--slide-ease);
+  }
+  [data-slide][data-state='active'] img {
+    transform: translateX(0);
+    transition: transform 1.2s var(--slide-ease);
+  }
+  [data-slide][data-state='prev'],
+  [data-slide][data-state='old'] {
+    opacity: 1;
+    transform: translateX(-24%);
   }
   [data-slide][data-state='prev'] {
     z-index: 1;
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    pointer-events: none;
+    transition: transform 1.2s var(--slide-ease);
   }
-  [data-slide][data-state='idle'] {
-    z-index: 0;
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-    pointer-events: none;
-  }
-  /* 現れる写真は少しだけ縮みながら落ち着く */
-  [data-slide] img {
-    transform: scale(1.06);
-  }
-  [data-slide][data-state='active'] img,
-  [data-slide][data-state='prev'] img {
-    transform: scale(1);
-  }
-  [data-slide][data-state='active'] img {
-    transition: transform 1.8s var(--ease-wood);
+  [data-slide][data-state='prev'] [data-shade],
+  [data-slide][data-state='old'] [data-shade] {
+    opacity: 0.45;
+    transition: opacity 1.2s var(--slide-ease);
   }
 </style>
