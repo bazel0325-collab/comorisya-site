@@ -48,7 +48,7 @@ export const contactBand = {
 
 export const heroSlides = [
   { src: withBase('/images/slide-1-living.webp'), alt: '木の香りが感じられる、自然光の入る住まいのリビング' },
-  { src: withBase('/images/slide-2-atrium.webp'), alt: '高い天井に木の梁が見える吹き抜け' },
+  { src: withBase('/images/slide-2-engawa.webp'), alt: '庭の緑に面した、木の縁側と広い開口' },
   { src: withBase('/images/slide-3-exterior.webp'), alt: '木々に囲まれた、杉板張りの木の家の外観' },
   { src: withBase('/images/slide-4-carpenter.webp'), alt: '鉋で木材を削る大工の手元' },
 ];
